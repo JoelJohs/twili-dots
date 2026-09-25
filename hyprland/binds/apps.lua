@@ -1,0 +1,24 @@
+-- Application binds (UWSM app launching)
+-- SUPER + RETURN → Terminal
+hl.bind(
+    CONFIG.keys.mainMod .. " + RETURN",
+    hl.dsp.exec_cmd("uwsm app -- " .. CONFIG.programs.terminal)
+)
+
+-- SUPER + B → Browser
+hl.bind(
+    CONFIG.keys.mainMod .. " + B",
+    hl.dsp.exec_cmd("uwsm app -- " .. CONFIG.programs.browser)
+)
+
+-- SUPER + E → File manager
+hl.bind(
+    CONFIG.keys.mainMod .. " + E",
+    hl.dsp.exec_cmd("uwsm app -- " .. CONFIG.programs.fileManager)
+)
+
+-- SUPER + W → Wallpaper toggle (skwd)
+hl.bind(
+    CONFIG.keys.mainMod .. " + W",
+    hl.dsp.exec_cmd("skwd wall toggle")
+)

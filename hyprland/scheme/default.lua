@@ -1,0 +1,38 @@
+-- Paleta estática de Twili
+-- Fallback para scheme dinámico (futuro: wallpaper → theme)
+return {
+    background           = "1a1520",
+    surface              = "221c2e",
+    surfaceContainer     = "221c2e",
+    surfaceContainerHigh = "2e2540",
+    onSurface            = "e8dff0",
+    onSurfaceVariant     = "9d8fb0",
+    primary              = "c8a8e0",
+    onPrimary            = "e8dff0",
+    inversePrimary       = "9a7ab5",
+    secondary            = "d4b0e8",
+    outline              = "3a2f50",
+    outlineVariant       = "3a2f50",
+    error                = "f08080",
+    success              = "8fc8a0",
+    warning              = "e8c88c",
+    scrim                = "140d1a",
+
+    -- Terminal (16 colores)
+    term0  = "1a1520",
+    term1  = "f08080",
+    term2  = "8fc8a0",
+    term3  = "e8c88c",
+    term4  = "9a7ab5",
+    term5  = "d4b0e8",
+    term6  = "c8a8e0",
+    term7  = "e8dff0",
+    term8  = "3a2f50",
+    term9  = "f09999",
+    term10 = "a0d8b0",
+    term11 = "f0d8a0",
+    term12 = "b090cc",
+    term13 = "e0c0f0",
+    term14 = "d8b8e8",
+    term15 = "ffffff",
+}

@@ -1,0 +1,1 @@
+/home/jojo/Twili/src/hyprland/files/hyprland.lua
