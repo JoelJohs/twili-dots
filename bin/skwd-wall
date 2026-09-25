@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+case "${1:-}" in
+  set)
+    img="${2:-}"
+    if [[ -z "$img" || ! -f "$img" ]]; then
+      echo "La imagen no existe o no es válida: $img" >&2
+      exit 1
+    fi
+    abs_path="$(realpath "$img")"
+    exec skwd wall apply "{\"path\":\"$abs_path\",\"type\":\"static\"}"
+    ;;
+  random)
+    dir="${2:-}"
+    if [[ -z "$dir" ]]; then
+      dir="${XDG_DATA_HOME:-$HOME/.local/share}/wallpapers"
+      if [[ ! -d "$dir" ]]; then
+        dir="$HOME/Pictures/Wallpapers"
+      fi
+    fi
+    if [[ ! -d "$dir" ]]; then
+      echo "El directorio de fondos no existe: $dir" >&2
+      exit 1
+    fi
+    mapfile -t files < <(find "$dir" -maxdepth 2 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) 2>/dev/null)
+    if [[ ${#files[@]} -eq 0 ]]; then
+      echo "No se encontraron imágenes en: $dir" >&2
+      exit 1
+    fi
+    random_img="${files[RANDOM % ${#files[@]}]}"
+    abs_path="$(realpath "$random_img")"
+    exec skwd wall apply "{\"path\":\"$abs_path\",\"type\":\"static\"}"
+    ;;
+  *)
+    echo "Uso: skwd-wall {set <path>|random [dir]}" >&2
+    exit 1
+    ;;
+esac
