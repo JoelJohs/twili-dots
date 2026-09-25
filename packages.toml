@@ -1,0 +1,37 @@
+# Twili — Manifiesto Principal del Sistema
+schema_version = 1
+
+[packages.pacman]
+hyprland = "latest"
+kitty = "latest"
+
+[packages.aur]
+"skwd-daemon-bin" = "latest"
+"skwd-wall" = "latest"
+
+[services.user]
+"skwd-daemon.service" = { enabled = true, active = true }
+
+[dotfiles.hypr_main]
+source = "src/hyprland/files/hyprland.lua"
+target = "$XDG_CONFIG_HOME/hypr/hyprland.lua"
+
+[dotfiles.hypr_core]
+source = "src/hyprland/files/core"
+target = "$XDG_CONFIG_HOME/hypr/core"
+
+[dotfiles.hypr_binds]
+source = "src/hyprland/files/binds"
+target = "$XDG_CONFIG_HOME/hypr/binds"
+
+[dotfiles.hypr_ui]
+source = "src/hyprland/files/ui"
+target = "$XDG_CONFIG_HOME/hypr/ui"
+
+[dotfiles.hypr_rules]
+source = "src/hyprland/files/rules"
+target = "$XDG_CONFIG_HOME/hypr/rules"
+
+[dotfiles.hypr_scheme_default]
+source = "src/hyprland/files/scheme/default.lua"
+target = "$XDG_CONFIG_HOME/hypr/scheme/default.lua"
