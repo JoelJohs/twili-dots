@@ -5,7 +5,8 @@ CONFIG = {
     programs = {
         terminal    = "kitty",
         browser     = "firefox",
-        fileManager = "thunar",
+        fileManager = "dolphin",
+        fileManagerSecondary = "thunar",
     },
     keys = {
         mainMod = "SUPER",

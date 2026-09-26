@@ -13,7 +13,7 @@ hl.window_rule({ match = { class = "pavucontrol|blueman-manager" }, float = true
 hl.window_rule({ match = { class = "nm-connection-editor|nmtui" },  float = true, size = { 60, 70 } })
 
 -- Opaque apps (avoid unnecessary blur)
-hl.window_rule({ match = { class = "^(kitty|firefox|thunar)$" }, opaque = true })
+hl.window_rule({ match = { class = "^(kitty|firefox|thunar|org.kde.dolphin)$" }, opaque = true })
 hl.window_rule({ match = { class = "steam|gamescope" },      opaque = true })
 
 -- Game optimizations

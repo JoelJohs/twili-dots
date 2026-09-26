@@ -11,10 +11,16 @@ hl.bind(
     hl.dsp.exec_cmd("uwsm app -- " .. CONFIG.programs.browser)
 )
 
--- SUPER + E → File manager
+-- SUPER + E → File manager (Dolphin)
 hl.bind(
     CONFIG.keys.mainMod .. " + E",
     hl.dsp.exec_cmd("uwsm app -- " .. CONFIG.programs.fileManager)
+)
+
+-- SUPER + SHIFT + E → Secondary file manager (Thunar)
+hl.bind(
+    CONFIG.keys.mainMod .. " + SHIFT + E",
+    hl.dsp.exec_cmd("uwsm app -- " .. CONFIG.programs.fileManagerSecondary)
 )
 
 -- SUPER + W → Wallpaper toggle (skwd)
