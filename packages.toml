@@ -4,6 +4,7 @@ schema_version = 1
 [packages.pacman]
 hyprland = "latest"
 kitty = "latest"
+matugen = "latest"
 
 [packages.aur]
 "skwd-daemon-bin" = "latest"
