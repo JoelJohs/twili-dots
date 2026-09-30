@@ -36,3 +36,7 @@ target = "$XDG_CONFIG_HOME/hypr/rules"
 [dotfiles.hypr_scheme_default]
 source = "src/hyprland/files/scheme/default.lua"
 target = "$XDG_CONFIG_HOME/hypr/scheme/default.lua"
+
+[dotfiles.skwd_wall]
+source = "src/skwd-wall/files/config.json"
+target = "$XDG_CONFIG_HOME/skwd-wall/config.json"
