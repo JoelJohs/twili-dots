@@ -5,6 +5,7 @@ schema_version = 1
 hyprland = "latest"
 kitty = "latest"
 matugen = "latest"
+kvantum = "latest"
 
 [packages.aur]
 "skwd-daemon-bin" = "latest"
