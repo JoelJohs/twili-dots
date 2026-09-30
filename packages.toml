@@ -41,3 +41,7 @@ target = "$XDG_CONFIG_HOME/hypr/scheme/default.lua"
 [dotfiles.skwd_wall]
 source = "src/skwd-wall/files/config.json"
 target = "$XDG_CONFIG_HOME/skwd-wall/config.json"
+
+[dotfiles.uwsm_env]
+source = "src/uwsm/files/env"
+target = "$XDG_CONFIG_HOME/uwsm/env"
