@@ -6,6 +6,8 @@ hyprland = "latest"
 kitty = "latest"
 matugen = "latest"
 kvantum = "latest"
+quickshell = "latest"
+fish = "latest"
 
 [packages.aur]
 "skwd-daemon-bin" = "latest"
