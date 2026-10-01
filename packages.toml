@@ -45,3 +45,7 @@ target = "$XDG_CONFIG_HOME/skwd-wall/config.json"
 [dotfiles.uwsm_env]
 source = "src/uwsm/files/env"
 target = "$XDG_CONFIG_HOME/uwsm/env"
+
+[dotfiles.kitty]
+source = "src/kitty/files/kitty.conf"
+target = "$XDG_CONFIG_HOME/kitty/kitty.conf"
