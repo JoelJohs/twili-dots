@@ -63,3 +63,11 @@ hl.bind(
     hl.dsp.exec_cmd("brightnessctl set 5%-"),
     { locked = true, repeating = true }
 )
+
+-- Twili shell audio panel toggle via IPC
+hl.bind(
+    "SUPER + V",
+    hl.dsp.exec_cmd("quickshell ipc call audio toggle"),
+    { locked = true }
+)
+
