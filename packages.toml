@@ -8,6 +8,7 @@ matugen = "latest"
 kvantum = "latest"
 quickshell = "latest"
 fish = "latest"
+sysstat = "latest"
 
 [packages.aur]
 "skwd-daemon-bin" = "latest"
@@ -15,6 +16,8 @@ fish = "latest"
 
 [services.user]
 "skwd-daemon.service" = { enabled = true, active = true }
+"quickshell.service" = { enabled = true, active = true }
+
 
 [dotfiles.hypr_main]
 source = "src/hyprland/files/hyprland.lua"
@@ -59,4 +62,9 @@ target = "$XDG_CONFIG_HOME/quickshell/shell.qml"
 [dotfiles.quickshell_twili]
 source = "src/quickshell/files/twili"
 target = "$XDG_CONFIG_HOME/quickshell/twili"
+
+[dotfiles.quickshell_service]
+source = "src/quickshell/files/quickshell.service"
+target = "$XDG_CONFIG_HOME/systemd/user/quickshell.service"
+
 
