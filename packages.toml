@@ -55,3 +55,8 @@ target = "$XDG_CONFIG_HOME/kitty/kitty.conf"
 [dotfiles.quickshell]
 source = "src/quickshell/files/shell.qml"
 target = "$XDG_CONFIG_HOME/quickshell/shell.qml"
+
+[dotfiles.quickshell_twili]
+source = "src/quickshell/files/twili"
+target = "$XDG_CONFIG_HOME/quickshell/twili"
+
