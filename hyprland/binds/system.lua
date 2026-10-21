@@ -49,10 +49,10 @@ hl.bind(
     hl.dsp.exec_cmd("fuzzel -show emoji")
 )
 
--- Twili discovery
+-- Twili launcher
 hl.bind(
     CONFIG.keys.mainMod .. " + SPACE",
-    hl.dsp.exec_cmd("qs -c twili ipc call discovery open applications")
+    hl.dsp.exec_cmd("qs ipc call launcher toggle")
 )
 hl.bind(
     CONFIG.keys.mainMod .. " + TAB",
