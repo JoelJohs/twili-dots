@@ -49,22 +49,4 @@ hl.bind(
     hl.dsp.exec_cmd("fuzzel -show emoji")
 )
 
--- Twili discovery
-hl.bind(
-    CONFIG.keys.mainMod .. " + SPACE",
-    hl.dsp.exec_cmd("qs -c twili ipc call discovery open applications")
-)
-hl.bind(
-    CONFIG.keys.mainMod .. " + TAB",
-    hl.dsp.exec_cmd("qs -c twili ipc call discovery open windows")
-)
 
--- Clipboard history
-hl.bind(
-    CONFIG.keys.mainMod .. " + V",
-    hl.dsp.exec_cmd("qs -c twili ipc call discovery open clipboard")
-)
-hl.bind(
-    CONFIG.keys.mainMod .. " + COMMA",
-    hl.dsp.exec_cmd("qs -c twili ipc call discovery open settings")
-)
