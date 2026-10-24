@@ -16,7 +16,12 @@ sysstat = "latest"
 
 [services.user]
 "skwd-daemon.service" = { enabled = true, active = true }
+"twili-wallpaper-guard.service" = { enabled = true, active = true }
 
+
+[dotfiles.twili_wallpaper_guard_service]
+source = "src/systemd/user/twili-wallpaper-guard.service"
+target = "$XDG_CONFIG_HOME/systemd/user/twili-wallpaper-guard.service"
 
 [dotfiles.hypr_main]
 source = "src/hyprland/files/hyprland.lua"
