@@ -17,6 +17,11 @@ sysstat = "latest"
 [services.user]
 "skwd-daemon.service" = { enabled = true, active = true }
 "twili-wallpaper-guard.service" = { enabled = true, active = true }
+"twili-shell.service" = { enabled = true, active = true }
+
+[dotfiles.twili_shell_service]
+source = "src/systemd/user/twili-shell.service"
+target = "$XDG_CONFIG_HOME/systemd/user/twili-shell.service"
 
 
 [dotfiles.twili_wallpaper_guard_service]
