@@ -59,5 +59,10 @@ target = "$XDG_CONFIG_HOME/uwsm/env"
 source = "src/kitty/files/kitty.conf"
 target = "$XDG_CONFIG_HOME/kitty/kitty.conf"
 
+[dotfiles.quickshell]
+source = "src/quickshell/files"
+target = "$XDG_CONFIG_HOME/quickshell"
+
+
 
 
