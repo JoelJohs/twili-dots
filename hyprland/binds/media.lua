@@ -54,13 +54,13 @@ hl.bind(
 -- Brightness
 hl.bind(
     "XF86MonBrightnessUp",
-    hl.dsp.exec_cmd("brightnessctl set 5%+"),
+    hl.dsp.exec_cmd("sh -c \"brightnessctl set 5%+ && quickshell ipc call osd showBrightness $(brightnessctl -m | cut -d, -f4 | tr -d '%')\""),
     { locked = true, repeating = true }
 )
 
 hl.bind(
     "XF86MonBrightnessDown",
-    hl.dsp.exec_cmd("brightnessctl set 5%-"),
+    hl.dsp.exec_cmd("sh -c \"brightnessctl set 5%- && quickshell ipc call osd showBrightness $(brightnessctl -m | cut -d, -f4 | tr -d '%')\""),
     { locked = true, repeating = true }
 )
 
