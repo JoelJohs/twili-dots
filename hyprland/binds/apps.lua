@@ -28,3 +28,9 @@ hl.bind(
     CONFIG.keys.mainMod .. " + W",
     hl.dsp.exec_cmd("skwd wall toggle")
 )
+
+-- SUPER + Space → Application launcher (Quickshell)
+hl.bind(
+    CONFIG.keys.mainMod .. " + Space",
+    hl.dsp.exec_cmd("quickshell ipc call launcher toggle")
+)
