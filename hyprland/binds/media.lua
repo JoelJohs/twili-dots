@@ -1,9 +1,9 @@
 -- Media and hardware binds
 
--- Volume (PipeWire)
+-- Volume (PipeWire - allows boost up to 150%)
 hl.bind(
     "XF86AudioRaiseVolume",
-    hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"),
+    hl.dsp.exec_cmd("wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"),
     { locked = true, repeating = true }
 )
 
@@ -51,16 +51,16 @@ hl.bind(
     { locked = true }
 )
 
--- Brightness
+-- Brightness (Battery-aware: max 50% on battery, up to 100% on AC)
 hl.bind(
     "XF86MonBrightnessUp",
-    hl.dsp.exec_cmd("sh -c \"brightnessctl set 5%+ && quickshell ipc call osd showBrightness $(brightnessctl -m | cut -d, -f4 | tr -d '%')\""),
+    hl.dsp.exec_cmd("~/.config/hypr/binds/brightness.sh up 5"),
     { locked = true, repeating = true }
 )
 
 hl.bind(
     "XF86MonBrightnessDown",
-    hl.dsp.exec_cmd("sh -c \"brightnessctl set 5%- && quickshell ipc call osd showBrightness $(brightnessctl -m | cut -d, -f4 | tr -d '%')\""),
+    hl.dsp.exec_cmd("~/.config/hypr/binds/brightness.sh down 5"),
     { locked = true, repeating = true }
 )
 
