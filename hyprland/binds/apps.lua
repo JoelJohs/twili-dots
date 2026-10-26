@@ -34,3 +34,9 @@ hl.bind(
     CONFIG.keys.mainMod .. " + Space",
     hl.dsp.exec_cmd("quickshell ipc call launcher toggle")
 )
+
+-- SUPER + N → Quick settings / Control center (Quickshell)
+hl.bind(
+    CONFIG.keys.mainMod .. " + N",
+    hl.dsp.exec_cmd("quickshell ipc call quicksettings toggle")
+)
