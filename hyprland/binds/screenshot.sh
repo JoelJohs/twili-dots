@@ -12,11 +12,10 @@ set -euo pipefail
 
 # ── Singleton Mutex Lock ─────────────────────────────────────
 # Prevent double execution if key is triggered twice or held
-LOCK_FILE="/tmp/twili_screenshot.lock"
-exec 200>"$LOCK_FILE"
-if ! flock -n 200; then
-    exit 0
-fi
+LOCKFILE="/tmp/twili_screenshot.lock"
+exec 200>"$LOCKFILE"
+flock -n 200 || exit 0
+trap 'rm -f "$LOCKFILE"' EXIT INT TERM
 
 MODE="${1:-region}"
 
