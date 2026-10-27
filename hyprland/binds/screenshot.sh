@@ -4,9 +4,24 @@
 # Supports:
 #   screenshot.sh region  -> slurp + grim + wl-copy + notify
 #   screenshot.sh full    -> grim + wl-copy + notify
+# Prevents concurrent instances via atomic flock mutex.
 # ============================================================
 
 set -euo pipefail
+
+# ── Singleton Mutex Lock ─────────────────────────────────────
+# Prevent double execution if key is triggered twice or held
+LOCK_FILE="/tmp/twili_screenshot.lock"
+exec 200>"$LOCK_FILE"
+if ! flock -n 200; then
+    exit 0
+fi
+
+MODE="${1:-region}"
+
+if [ "$MODE" = "region" ] && pgrep -x slurp >/dev/null 2>&1; then
+    exit 0
+fi
 
 TARGET_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
 mkdir -p "$TARGET_DIR"
@@ -14,8 +29,6 @@ mkdir -p "$TARGET_DIR"
 TIMESTAMP="$(date +%Y%m%d_%H%M%S)"
 FILENAME="Screenshot_${TIMESTAMP}.png"
 FILEPATH="${TARGET_DIR}/${FILENAME}"
-
-MODE="${1:-region}"
 
 if [ "$MODE" = "region" ]; then
     GEOM="$(slurp 2>/dev/null || true)"

@@ -8,25 +8,13 @@ hl.bind(
 
 -- Screenshot (region with Print)
 hl.bind(
-    "PRINT",
-    hl.dsp.exec_cmd("~/.config/hypr/binds/screenshot.sh region")
-)
-hl.bind(
     "Print",
     hl.dsp.exec_cmd("~/.config/hypr/binds/screenshot.sh region")
 )
 
 -- Screenshot (full screen with Shift + Print)
 hl.bind(
-    "SHIFT + PRINT",
-    hl.dsp.exec_cmd("~/.config/hypr/binds/screenshot.sh full")
-)
-hl.bind(
     "SHIFT + Print",
-    hl.dsp.exec_cmd("~/.config/hypr/binds/screenshot.sh full")
-)
-hl.bind(
-    CONFIG.keys.mainMod .. " + SHIFT + PRINT",
     hl.dsp.exec_cmd("~/.config/hypr/binds/screenshot.sh full")
 )
 
