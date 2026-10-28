@@ -40,3 +40,9 @@ hl.bind(
     CONFIG.keys.mainMod .. " + N",
     hl.dsp.exec_cmd("quickshell ipc call quicksettings toggle")
 )
+
+-- SUPER + I → Desktop settings window (Quickshell)
+hl.bind(
+    CONFIG.keys.mainMod .. " + I",
+    hl.dsp.exec_cmd("quickshell ipc call settings toggle")
+)
