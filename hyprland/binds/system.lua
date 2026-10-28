@@ -24,17 +24,16 @@ hl.bind(
     hl.dsp.exec_cmd("pidof hyprlock || hyprlock")
 )
 
+-- Lock screen (fallback explícito)
+hl.bind(
+    CONFIG.keys.mainMod .. " + SHIFT + L",
+    hl.dsp.exec_cmd("hyprlock")
+)
+
 -- Reload Hyprland
 hl.bind(
     CONFIG.keys.mainMod .. " + SHIFT + R",
     hl.dsp.exec_cmd("hyprctl reload")
-)
-
--- Suspend
-hl.bind(
-    CONFIG.keys.mainMod .. " + SHIFT + L",
-    hl.dsp.exec_cmd("systemctl suspend-then-hibernate"),
-    { locked = true }
 )
 
 -- Session dialog

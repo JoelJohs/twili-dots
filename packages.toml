@@ -3,6 +3,7 @@ schema_version = 1
 
 [packages.pacman]
 hyprland = "latest"
+hyprlock = "latest"
 kitty = "latest"
 matugen = "latest"
 kvantum = "latest"
@@ -67,6 +68,11 @@ target = "$XDG_CONFIG_HOME/kitty/kitty.conf"
 [dotfiles.quickshell]
 source = "src/quickshell/files"
 target = "$XDG_CONFIG_HOME/quickshell"
+
+[dotfiles.hyprlock]
+source = "src/hyprland/files/hyprlock.conf"
+target = "$XDG_CONFIG_HOME/hypr/hyprlock.conf"
+
 
 
 
