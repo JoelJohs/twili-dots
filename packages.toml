@@ -10,6 +10,8 @@ kvantum = "latest"
 quickshell = "latest"
 fish = "latest"
 sysstat = "latest"
+dnsmasq = "latest"
+iptables = "latest"
 
 [packages.aur]
 "skwd-daemon-bin" = "latest"
