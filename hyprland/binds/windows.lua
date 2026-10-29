@@ -3,7 +3,7 @@
 -- Promote focused window to master (master layout)
 hl.bind(
     CONFIG.keys.mainMod .. " + BACKSPACE",
-    hl.dsp.layout("swapwithmaster", "master", "ignoremaster")
+    hl.dsp.layout("swapwithmaster master ignoremaster")
 )
 
 -- Close (soft)
