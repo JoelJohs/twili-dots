@@ -42,10 +42,10 @@ hl.bind(
     hl.dsp.exec_cmd("loginctl lock-session")
 )
 
--- Emoji picker
+-- Glyph / Emoji picker
 hl.bind(
     CONFIG.keys.mainMod .. " + Period",
-    hl.dsp.exec_cmd("fuzzel -show emoji")
+    hl.dsp.exec_cmd("quickshell ipc call glyphpicker toggle")
 )
 
 
