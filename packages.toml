@@ -10,6 +10,7 @@ kvantum = "latest"
 quickshell = "latest"
 fish = "latest"
 sysstat = "latest"
+cava = "latest"
 dnsmasq = "latest"
 iptables = "latest"
 
