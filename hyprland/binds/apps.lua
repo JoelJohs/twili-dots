@@ -35,6 +35,12 @@ hl.bind(
     hl.dsp.exec_cmd("quickshell ipc call launcher toggle")
 )
 
+-- SUPER + Tab → Workspace overview / Exposé (Quickshell)
+hl.bind(
+    CONFIG.keys.mainMod .. " + Tab",
+    hl.dsp.exec_cmd("quickshell ipc call workspaceoverview toggle")
+)
+
 -- SUPER + N → Quick settings / Control center (Quickshell)
 hl.bind(
     CONFIG.keys.mainMod .. " + N",
