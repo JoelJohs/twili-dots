@@ -17,6 +17,8 @@ hl.config({
             enabled           = true,
             size              = CONFIG.decoration.blur.size,
             passes            = CONFIG.decoration.blur.passes,
+            vibrancy          = CONFIG.decoration.blur.vibrancy or 0.40,
+            contrast          = CONFIG.decoration.blur.contrast or 0.95,
             ignore_opacity    = true,
             new_optimizations = true,
             popups            = true,

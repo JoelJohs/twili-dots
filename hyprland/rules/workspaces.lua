@@ -3,6 +3,20 @@
 -- Center floating native windows
 hl.window_rule({ match = { float = true, xwayland = false }, center = true })
 
+-- Float & center filepickers and system dialogs (prevents overlap with top bar)
+hl.window_rule({
+    match = { title = "^(Guardar.*|Abrir.*|Open.*|Save.*|Confirm.*|Choose.*|File Upload.*)$" },
+    float = true,
+    center = true,
+    max_size = { 960, 640 },
+})
+hl.window_rule({
+    match = { class = "^(xdg-desktop-portal-.*|org.kde.kdialog.*|file-roller.*)$" },
+    float = true,
+    center = true,
+    max_size = { 960, 640 },
+})
+
 -- Float dialogs
 hl.window_rule({ match = { class = "yad|zenity|blueman-manager" }, tag = "+float" })
 hl.window_rule({ match = { title = "Save As|Open File|Properties|File Upload" }, tag = "+float" })
@@ -12,9 +26,12 @@ hl.window_rule({ match = { tag = "float" }, float = true })
 hl.window_rule({ match = { class = "pavucontrol|blueman-manager" }, float = true, size = { 60, 70 } })
 hl.window_rule({ match = { class = "nm-connection-editor|nmtui" },  float = true, size = { 60, 70 } })
 
--- Opaque apps (avoid unnecessary blur)
-hl.window_rule({ match = { class = "^(kitty|firefox|thunar|org.kde.dolphin)$" }, opaque = true })
+-- Opaque apps (keep standard application windows 100% solid)
 hl.window_rule({ match = { class = "steam|gamescope" },      opaque = true })
+hl.window_rule({ match = { class = "^(firefox|thunar|org.kde.dolphin|google-chrome|chromium|brave-browser|vlc|mpv)$" }, opaque = true })
+
+-- Liquid Crystal: Terminal calibrated translucency
+hl.window_rule({ match = { class = "^(kitty)$" }, opacity = "0.88 0.80" })
 
 -- Game optimizations
 hl.window_rule({ match = { class = "steam" },     immediate = true })

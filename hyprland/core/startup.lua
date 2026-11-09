@@ -5,6 +5,13 @@ hl.on("hyprland.start", function()
     -- Bluetooth media keys forwarding
     hl.exec_cmd("mpris-proxy")
 
+    -- Polkit authentication agent
+    hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
+
+    -- Clipboard history daemon
+    hl.exec_cmd("wl-paste --watch cliphist store")
+    hl.exec_cmd("wl-paste --type image --watch cliphist store")
+
     -- Cursor theme (Hyprland + GTK)
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 24")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Classic'")

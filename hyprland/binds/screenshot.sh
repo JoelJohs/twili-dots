@@ -61,5 +61,5 @@ fi
 
 if [ -s "$FILEPATH" ]; then
     wl-copy < "$FILEPATH"
-    notify-send -i camera "Captura de pantalla" "$MSG"
+    notify-send -a "Twili Notify" -i camera "Captura de pantalla" "$MSG"
 fi

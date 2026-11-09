@@ -35,12 +35,6 @@ hl.bind(
     hl.dsp.exec_cmd("quickshell ipc call launcher toggle")
 )
 
--- SUPER + Tab → Workspace overview / Exposé (Quickshell)
-hl.bind(
-    CONFIG.keys.mainMod .. " + Tab",
-    hl.dsp.exec_cmd("quickshell ipc call workspaceoverview toggle")
-)
-
 -- SUPER + N → Quick settings / Control center (Quickshell)
 hl.bind(
     CONFIG.keys.mainMod .. " + N",
@@ -51,4 +45,21 @@ hl.bind(
 hl.bind(
     CONFIG.keys.mainMod .. " + I",
     hl.dsp.exec_cmd("quickshell ipc call settings toggle")
+)
+
+-- SUPER + V → Clipboard history (Quickshell)
+hl.bind(
+    CONFIG.keys.mainMod .. " + V",
+    hl.dsp.exec_cmd("quickshell ipc call clipboard toggle")
+)
+
+-- SUPER + / (or F1) → Keybinds Explorer in Dashboard Bento (Quickshell)
+hl.bind(
+    CONFIG.keys.mainMod .. " + slash",
+    hl.dsp.exec_cmd("quickshell ipc call dashboard openKeybinds")
+)
+
+hl.bind(
+    CONFIG.keys.mainMod .. " + F1",
+    hl.dsp.exec_cmd("quickshell ipc call dashboard openKeybinds")
 )

@@ -30,10 +30,12 @@ CONFIG = {
     decoration = {
         rounding         = 10,
         active_opacity   = 1,
-        inactive_opacity = 0.95,
+        inactive_opacity = 1,
         blur = {
-            size   = 8,
-            passes = 2,
+            size     = 8,
+            passes   = 3,
+            vibrancy = 0.40,
+            contrast = 0.95,
         },
     },
     input = {
