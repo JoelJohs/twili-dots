@@ -17,7 +17,7 @@
     "steamWeAssets": ""
   },
   "features": {
-    "matugen": true,
+    "matugen": false,
     "ollama": false,
     "steam": false,
     "wallhaven": true

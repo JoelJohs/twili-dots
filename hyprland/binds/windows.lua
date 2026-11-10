@@ -73,5 +73,5 @@ hl.bind(
 -- Lock group
 hl.bind(
     CONFIG.keys.mainMod .. " + SHIFT + Comma",
-    hl.dsp.group.lock_active()
+    hl.dsp.group.lock()
 )
