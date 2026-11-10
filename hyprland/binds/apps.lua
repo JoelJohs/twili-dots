@@ -23,10 +23,10 @@ hl.bind(
     hl.dsp.exec_cmd("uwsm app -- " .. CONFIG.programs.fileManagerSecondary)
 )
 
--- SUPER + W → Wallpaper toggle (skwd)
+-- SUPER + W → Wallpaper drawer toggle (Quickshell)
 hl.bind(
     CONFIG.keys.mainMod .. " + W",
-    hl.dsp.exec_cmd("skwd wall toggle")
+    hl.dsp.exec_cmd("quickshell ipc call wallpapers toggle")
 )
 
 -- SUPER + Space → Application launcher (Quickshell)
