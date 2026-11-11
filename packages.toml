@@ -29,6 +29,7 @@ mangohud = "latest"
 gamemode = "latest"
 retroarch = "latest"
 mgba-qt = "latest"
+libretro-shaders-slang = "latest"
 
 [packages.aur]
 paru = "latest"
@@ -104,6 +105,18 @@ target = "$XDG_CONFIG_HOME/gamemode.ini"
 [dotfiles.retroarch]
 source = "src/retroarch/files/retroarch.cfg"
 target = "$XDG_CONFIG_HOME/retroarch/retroarch.cfg"
+
+[directories]
+paths = [
+    "$HOME/Games/ROMs/gba",
+    "$HOME/Games/ROMs/snes",
+    "$HOME/Games/ROMs/nes",
+    "$HOME/Games/ROMs/psx",
+    "$HOME/Games/ROMs/nds",
+    "$HOME/Games/ROMs/psp",
+    "$HOME/Games/Saves",
+    "$HOME/Games/States",
+]
 
 
 
