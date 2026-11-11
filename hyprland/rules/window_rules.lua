@@ -9,6 +9,13 @@ windowrulev2 = "float, class:^(xdg-desktop-portal-.*|org.kde.kdialog.*|file-roll
 windowrulev2 = "center, class:^(xdg-desktop-portal-.*|org.kde.kdialog.*|file-roller.*)$"
 windowrulev2 = "maxsize 960 640, class:^(xdg-desktop-portal-.*)$"
 
+-- Gaming & Emulation (Tear-free, low-latency, and idle-inhibited fullscreen)
+windowrulev2 = "immediate, class:^(gamescope)$"
+windowrulev2 = "immediate, class:^(steam_app_.*)$"
+windowrulev2 = "immediate, class:^(retroarch)$"
+windowrulev2 = "idleinhibit fullscreen, class:^(retroarch)$"
+windowrulev2 = "idleinhibit fullscreen, class:^(mgba-qt)$"
+
 -- Native Lua API rules for Hyprland
 if hl and hl.window_rule then
     hl.window_rule({
@@ -23,5 +30,26 @@ if hl and hl.window_rule then
         float = true,
         center = true,
         max_size = { 960, 640 },
+    })
+
+    hl.window_rule({
+        match = { class = "^(gamescope)$" },
+        immediate = true,
+    })
+
+    hl.window_rule({
+        match = { class = "^(steam_app_.*)$" },
+        immediate = true,
+    })
+
+    hl.window_rule({
+        match = { class = "^(retroarch)$" },
+        immediate = true,
+        idle_inhibit = "fullscreen",
+    })
+
+    hl.window_rule({
+        match = { class = "^(mgba-qt)$" },
+        idle_inhibit = "fullscreen",
     })
 end

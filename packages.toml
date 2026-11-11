@@ -25,6 +25,10 @@ thunar = "latest"
 mpv = "latest"
 imv = "latest"
 rustup = "latest"
+mangohud = "latest"
+gamemode = "latest"
+retroarch = "latest"
+mgba-qt = "latest"
 
 [packages.aur]
 paru = "latest"
@@ -88,6 +92,18 @@ target = "$XDG_CONFIG_HOME/quickshell"
 [dotfiles.hyprlock]
 source = "src/hyprland/files/hyprlock.conf"
 target = "$XDG_CONFIG_HOME/hypr/hyprlock.conf"
+
+[dotfiles.mangohud]
+source = "src/mangohud/files/MangoHud.conf"
+target = "$XDG_CONFIG_HOME/MangoHud/MangoHud.conf"
+
+[dotfiles.gamemode]
+source = "src/gamemode/files/gamemode.ini"
+target = "$XDG_CONFIG_HOME/gamemode.ini"
+
+[dotfiles.retroarch]
+source = "src/retroarch/files/retroarch.cfg"
+target = "$XDG_CONFIG_HOME/retroarch/retroarch.cfg"
 
 
 
