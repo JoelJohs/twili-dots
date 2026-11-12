@@ -5,6 +5,7 @@ After=graphical-session.target
 
 [Service]
 Type=simple
+Environment=QS_NO_RELOAD_POPUP=1
 ExecStart=/usr/bin/quickshell
 Restart=on-failure
 RestartSec=2
