@@ -53,6 +53,12 @@ hl.bind(
     hl.dsp.exec_cmd("quickshell ipc call clipboard toggle")
 )
 
+-- SUPER + X → Powermenu / Session modal (Quickshell)
+hl.bind(
+    CONFIG.keys.mainMod .. " + X",
+    hl.dsp.exec_cmd("quickshell ipc call session toggle")
+)
+
 -- SUPER + / (or F1) → Keybinds Explorer in Dashboard Bento (Quickshell)
 hl.bind(
     CONFIG.keys.mainMod .. " + slash",
