@@ -1,6 +1,10 @@
 -- Window rules for filepickers, dialogs and desktop portals
 -- Centering and size constraints prevent overlapping with the top bar
 
+windowrulev2 = "float, class:^(kitty-scratchpad)$"
+windowrulev2 = "center, class:^(kitty-scratchpad)$"
+windowrulev2 = "size 1020 640, class:^(kitty-scratchpad)$"
+
 windowrulev2 = "float, title:^(Guardar.*|Abrir.*|Open.*|Save.*|Confirm.*|Choose.*|File Upload.*)$"
 windowrulev2 = "center, title:^(Guardar.*|Abrir.*|Open.*|Save.*|Confirm.*|Choose.*|File Upload.*)$"
 windowrulev2 = "maxsize 960 640, title:^(Guardar.*|Abrir.*|Open.*|Save.*)$"
@@ -18,6 +22,13 @@ windowrulev2 = "idleinhibit fullscreen, class:^(mgba-qt)$"
 
 -- Native Lua API rules for Hyprland
 if hl and hl.window_rule then
+    hl.window_rule({
+        match = { class = "^(kitty-scratchpad)$" },
+        float = true,
+        center = true,
+        size = { 1020, 640 },
+    })
+
     hl.window_rule({
         match = { title = "^(Guardar.*|Abrir.*|Open.*|Save.*|Confirm.*|Choose.*|File Upload.*)$" },
         float = true,

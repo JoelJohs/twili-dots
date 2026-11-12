@@ -7,6 +7,7 @@ CONFIG = {
         browser     = "firefox",
         fileManager = "dolphin",
         fileManagerSecondary = "thunar",
+        editor      = "code",
     },
     keys = {
         mainMod = "SUPER",

@@ -11,6 +11,12 @@ hl.bind(
     hl.dsp.exec_cmd("uwsm app -- " .. CONFIG.programs.browser)
 )
 
+-- SUPER + C → Code editor (VS Code)
+hl.bind(
+    CONFIG.keys.mainMod .. " + C",
+    hl.dsp.exec_cmd("uwsm app -- " .. (CONFIG.programs.editor or "code"))
+)
+
 -- SUPER + E → File manager (Dolphin)
 hl.bind(
     CONFIG.keys.mainMod .. " + E",
