@@ -59,6 +59,12 @@ hl.bind(
     hl.dsp.exec_cmd("quickshell ipc call session toggle")
 )
 
+-- SUPER + G → 1-Click Gamer Mode toggle (Twili)
+hl.bind(
+    CONFIG.keys.mainMod .. " + G",
+    hl.dsp.exec_cmd("twili gamer toggle")
+)
+
 -- SUPER + / (or F1) → Keybinds Explorer in Dashboard Bento (Quickshell)
 hl.bind(
     CONFIG.keys.mainMod .. " + slash",

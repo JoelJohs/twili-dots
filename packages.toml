@@ -30,6 +30,7 @@ gamemode = "latest"
 retroarch = "latest"
 mgba-qt = "latest"
 libretro-shaders-slang = "latest"
+power-profiles-daemon = "latest"
 
 [packages.aur]
 paru = "latest"
