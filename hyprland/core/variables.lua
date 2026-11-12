@@ -32,8 +32,8 @@ CONFIG = {
         active_opacity   = 1,
         inactive_opacity = 1,
         blur = {
-            size     = 8,
-            passes   = 3,
+            size     = 6,
+            passes   = 2,
             vibrancy = 0.40,
             contrast = 0.95,
         },

@@ -9,7 +9,7 @@ hl.config({
         shadow = {
             enabled      = true,
             range        = 15,
-            render_power = 4,
+            render_power = 2,
             color        = "rgba(" .. strip_hash(CONFIG.color.scrim or CONFIG.color.background) .. "10)",
         },
 
@@ -23,7 +23,7 @@ hl.config({
             new_optimizations = true,
             popups            = true,
             input_methods     = true,
-            xray              = false,
+            xray              = true,
         },
     },
 })
