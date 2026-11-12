@@ -49,11 +49,11 @@ elif [ "$MODE" = "window" ]; then
             exit 0
         fi
         grim -g "$GEOM" "$FILEPATH"
-        MSG="Área guardada y copiada al portapapeles"
+        MSG="Copiada al portapapeles"
     fi
 elif [ "$MODE" = "full" ]; then
     grim "$FILEPATH"
-    MSG="Pantalla completa guardada y copiada al portapapeles"
+    MSG="Copiada al portapapeles"
 else
     echo "Uso: $0 [region|window|full]" >&2
     exit 1

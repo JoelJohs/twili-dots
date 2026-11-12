@@ -41,9 +41,6 @@ fi
 
 notify_quickshell() {
     local val="$1"
-    quickshell ipc call osd showBrightness "$val" 2>/dev/null \
-        || quickshell -p "$HOME/Twili/src/quickshell/files" ipc call osd showBrightness "$val" 2>/dev/null \
-        || true
     quickshell ipc call quickcontrol showBrightness "$val" 2>/dev/null \
         || quickshell -p "$HOME/Twili/src/quickshell/files" ipc call quickcontrol showBrightness "$val" 2>/dev/null \
         || true
@@ -71,40 +68,19 @@ case "$action" in
         ;;
     sync)
         if [[ "$is_ac" -eq 1 ]]; then
-            new_val=$(brightnessctl -m set 100% 2>/dev/null | cut -d, -f4 | tr -d '%' || echo "100")
+            brightnessctl -m set 100% >/dev/null 2>&1 || true
         else
-            new_val=$(brightnessctl -m set 50% 2>/dev/null | cut -d, -f4 | tr -d '%' || echo "50")
+            brightnessctl -m set 50% >/dev/null 2>&1 || true
         fi
-        notify_quickshell "$new_val"
         ;;
     check)
         if [[ "$cur_pct" -gt "$max_allowed" ]]; then
-            new_val=$(brightnessctl -m set "${max_allowed}%" 2>/dev/null | cut -d, -f4 | tr -d '%' || echo "$max_allowed")
-            notify_quickshell "$new_val"
+            brightnessctl -m set "${max_allowed}%" >/dev/null 2>&1 || true
         fi
         ;;
     watch)
-        last_ac=-1
-        # Block on kernel uevents for power_supply without polling
-        udevadm monitor --kernel --subsystem-match=power_supply 2>/dev/null | while read -r line; do
-            # Skip banner headers
-            if [[ "$line" =~ ^monitor || "$line" =~ ^KERNEL\ - || -z "$line" ]]; then
-                if [[ "$last_ac" -ne -1 ]]; then
-                    continue
-                fi
-            fi
-
-            current_ac=$(get_ac_state)
-            if [[ "$current_ac" -ne "$last_ac" ]]; then
-                last_ac="$current_ac"
-                if [[ "$current_ac" -eq 1 ]]; then
-                    val=$(brightnessctl -m set 100% 2>/dev/null | cut -d, -f4 | tr -d '%' || echo "100")
-                else
-                    val=$(brightnessctl -m set 50% 2>/dev/null | cut -d, -f4 | tr -d '%' || echo "50")
-                fi
-                notify_quickshell "$val"
-            fi
-        done
+        # Transiciones de energía gestionadas de forma nativa por twili guard en Rust (cero forks)
+        exit 0
         ;;
     *)
         echo "Uso: $0 {up [step]|down [step]|check|sync|watch}" >&2

@@ -38,7 +38,7 @@ hl.bind(
 
 -- Toggle group (tabbing)
 hl.bind(
-    CONFIG.keys.mainMod .. " + G",
+    CONFIG.keys.mainMod .. " + T",
     hl.dsp.exec_raw("togglegroup")
 )
 

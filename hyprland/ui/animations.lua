@@ -14,8 +14,8 @@ hl.curve("expressiveDefaultSpatial",  { type = "bezier", points = { { 0.38, 1.21
 hl.curve("menu_accel",                { type = "bezier", points = { { 0.52, 0.03 }, { 0.72, 0.08 } } })
 
 -- Windows
-hl.animation({ leaf = "windowsIn",  enabled = true, speed = 3,  bezier = "emphasizedDecel", style = "popin 80%" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 2,  bezier = "emphasizedDecel", style = "popin 90%" })
+hl.animation({ leaf = "windowsIn",  enabled = true, speed = 4,   bezier = "emphasizedDecel", style = "popin 85%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 3.5, bezier = "emphasizedAccel", style = "popin 90%" })
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 6,  bezier = "standard" })
 
 -- Workspaces
@@ -23,8 +23,8 @@ hl.animation({ leaf = "workspaces",       enabled = true, speed = 5,  bezier = "
 hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 4,  bezier = "specialWorkSwitch", style = "slidefadevert 15%" })
 
 -- Layers (overlays, launcher, etc.)
-hl.animation({ leaf = "layersIn",   enabled = true, speed = 2.7, bezier = "emphasizedDecel", style = "popin 93%" })
-hl.animation({ leaf = "layersOut",  enabled = true, speed = 2.4, bezier = "menu_accel",      style = "popin 94%" })
+hl.animation({ leaf = "layersIn",   enabled = true, speed = 3.5, bezier = "emphasizedDecel", style = "fade" })
+hl.animation({ leaf = "layersOut",  enabled = true, speed = 3,   bezier = "emphasizedAccel", style = "fade" })
 hl.animation({ leaf = "fadeLayers", enabled = true, speed = 5,   bezier = "standard" })
 
 -- Fade
