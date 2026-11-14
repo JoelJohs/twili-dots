@@ -31,11 +31,25 @@ retroarch = "latest"
 mgba-qt = "latest"
 libretro-shaders-slang = "latest"
 power-profiles-daemon = "latest"
+hypridle = "latest"
+hyprsunset = "latest"
+hyprpicker = "latest"
+grim = "latest"
+slurp = "latest"
+wl-clipboard = "latest"
+cliphist = "latest"
+playerctl = "latest"
+brightnessctl = "latest"
+wf-recorder = "latest"
+polkit-kde-agent = "latest"
+libnotify = "latest"
+ffmpeg = "latest"
 
 [packages.aur]
 paru = "latest"
 "skwd-daemon-bin" = "latest"
 "skwd-wall" = "latest"
+"bibata-cursor-theme" = "latest"
 
 [services.user]
 "skwd-daemon.service" = { enabled = true, active = true }
@@ -113,6 +127,11 @@ target = "$XDG_CONFIG_HOME/retroarch/retroarch.cfg"
 
 [directories]
 paths = [
+    "$XDG_CACHE_HOME/twili",
+    "$XDG_STATE_HOME/twili",
+    "$HOME/.local/bin",
+    "$HOME/Pictures/Twili",
+    "$HOME/Pictures/Wallpapers",
     "$HOME/Games/ROMs/gba",
     "$HOME/Games/ROMs/snes",
     "$HOME/Games/ROMs/nes",
