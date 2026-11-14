@@ -42,7 +42,7 @@ fi
 notify_quickshell() {
     local val="$1"
     quickshell ipc call quickcontrol showBrightness "$val" 2>/dev/null \
-        || quickshell -p "$HOME/Twili/src/quickshell/files" ipc call quickcontrol showBrightness "$val" 2>/dev/null \
+        || quickshell -p "${XDG_CONFIG_HOME:-$HOME/.config}/quickshell" ipc call quickcontrol showBrightness "$val" 2>/dev/null \
         || true
 }
 
