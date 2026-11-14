@@ -81,3 +81,9 @@ hl.bind(
     CONFIG.keys.mainMod .. " + F1",
     hl.dsp.exec_cmd("quickshell ipc call dashboard openKeybinds")
 )
+
+-- SUPER + SHIFT + F → Toggle Focus Mode (auto-hide top bar)
+hl.bind(
+    CONFIG.keys.mainMod .. " + SHIFT + F",
+    hl.dsp.exec_cmd("quickshell ipc call focus toggle")
+)
