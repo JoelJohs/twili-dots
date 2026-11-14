@@ -1,66 +1,86 @@
--- Window rules for filepickers, dialogs and desktop portals
--- Centering and size constraints prevent overlapping with the top bar
+-- Window rules for Twili (consolidated)
 
-windowrulev2 = "float, class:^(kitty-scratchpad)$"
-windowrulev2 = "center, class:^(kitty-scratchpad)$"
-windowrulev2 = "size 1020 640, class:^(kitty-scratchpad)$"
+-- Center floating native windows
+hl.window_rule({ match = { float = true, xwayland = false }, center = true })
 
-windowrulev2 = "float, title:^(Guardar.*|Abrir.*|Open.*|Save.*|Confirm.*|Choose.*|File Upload.*)$"
-windowrulev2 = "center, title:^(Guardar.*|Abrir.*|Open.*|Save.*|Confirm.*|Choose.*|File Upload.*)$"
-windowrulev2 = "maxsize 960 640, title:^(Guardar.*|Abrir.*|Open.*|Save.*)$"
+-- Float & center filepickers and system dialogs (prevents overlap with top bar)
+hl.window_rule({
+    match = { title = "^(Guardar.*|Abrir.*|Open.*|Save.*|Confirm.*|Choose.*|File Upload.*)$" },
+    float = true,
+    center = true,
+    max_size = { 960, 640 },
+})
+hl.window_rule({
+    match = { class = "^(xdg-desktop-portal-.*|org.kde.kdialog.*|file-roller.*)$" },
+    float = true,
+    center = true,
+    max_size = { 960, 640 },
+})
 
-windowrulev2 = "float, class:^(xdg-desktop-portal-.*|org.kde.kdialog.*|file-roller.*)$"
-windowrulev2 = "center, class:^(xdg-desktop-portal-.*|org.kde.kdialog.*|file-roller.*)$"
-windowrulev2 = "maxsize 960 640, class:^(xdg-desktop-portal-.*)$"
+-- Float dialogs
+hl.window_rule({ match = { class = "yad|zenity|blueman-manager" }, tag = "+float" })
+hl.window_rule({ match = { title = "Save As|Open File|Properties|File Upload" }, tag = "+float" })
+hl.window_rule({ match = { tag = "float" }, float = true })
 
--- Gaming & Emulation (Tear-free, low-latency, and idle-inhibited fullscreen)
-windowrulev2 = "immediate, class:^(gamescope)$"
-windowrulev2 = "immediate, class:^(steam_app_.*)$"
-windowrulev2 = "immediate, class:^(retroarch)$"
-windowrulev2 = "idleinhibit fullscreen, class:^(retroarch)$"
-windowrulev2 = "idleinhibit fullscreen, class:^(mgba-qt)$"
+-- Sized floaters
+hl.window_rule({ match = { class = "pavucontrol|blueman-manager" }, float = true, size = { 60, 70 } })
+hl.window_rule({ match = { class = "nm-connection-editor|nmtui" },  float = true, size = { 60, 70 } })
 
--- Native Lua API rules for Hyprland
-if hl and hl.window_rule then
-    hl.window_rule({
-        match = { class = "^(kitty-scratchpad)$" },
-        float = true,
-        center = true,
-        size = { 1020, 640 },
-    })
+-- Bluetooth app
+hl.window_rule({ match = { class = "^(blueberry\\.py)$" }, float = true })
 
-    hl.window_rule({
-        match = { title = "^(Guardar.*|Abrir.*|Open.*|Save.*|Confirm.*|Choose.*|File Upload.*)$" },
-        float = true,
-        center = true,
-        max_size = { 960, 640 },
-    })
+-- Scratchpad routing & geometry
+hl.window_rule({
+    match = { class = "^(kitty-scratchpad)$" },
+    float = true,
+    center = true,
+    size = { 1020, 640 },
+    workspace = "special",
+})
 
-    hl.window_rule({
-        match = { class = "^(xdg-desktop-portal-.*|org.kde.kdialog.*|file-roller.*)$" },
-        float = true,
-        center = true,
-        max_size = { 960, 640 },
-    })
+-- Opaque apps (keep standard application windows 100% solid)
+hl.window_rule({ match = { class = "steam|gamescope" }, opaque = true })
+hl.window_rule({
+    match = { class = "^(firefox|thunar|org.kde.dolphin|google-chrome|chromium|brave-browser|vlc|mpv)$" },
+    opaque = true,
+})
 
-    hl.window_rule({
-        match = { class = "^(gamescope)$" },
-        immediate = true,
-    })
+-- Liquid Crystal: Terminal calibrated translucency
+hl.window_rule({ match = { class = "^(kitty)$" }, opacity = "0.88 0.80" })
 
-    hl.window_rule({
-        match = { class = "^(steam_app_.*)$" },
-        immediate = true,
-    })
+-- XWayland popups (ghost windows "win0", "win1")
+hl.window_rule({ match = { xwayland = true, title = "win[0-9]+" }, tag = "+xwl_popup" })
+hl.window_rule({
+    match = { xwayland = true, title = "", class = "", initial_title = "", initial_class = "" },
+    tag   = "+xwl_popup",
+})
+hl.window_rule({
+    match     = { tag = "xwl_popup" },
+    no_dim    = true,
+    no_shadow = true,
+    no_blur   = true,
+    opaque    = true,
+    rounding  = 10,
+})
 
-    hl.window_rule({
-        match = { class = "^(retroarch)$" },
-        immediate = true,
-        idle_inhibit = "fullscreen",
-    })
+-- Picture-in-Picture
+hl.window_rule({
+    match             = { title = "Picture(-| )in(-| )[Pp]icture" },
+    pin               = true,
+    float             = true,
+    keep_aspect_ratio = true,
+    move              = { 73, 72 },
+    size              = { 25, 25 },
+})
 
-    hl.window_rule({
-        match = { class = "^(mgba-qt)$" },
-        idle_inhibit = "fullscreen",
-    })
-end
+-- Tiled windows no shadow
+hl.window_rule({ match = { float = false }, no_shadow = true })
+
+-- Gaming & Emulation (tear-free, low-latency, idle-inhibited fullscreen)
+hl.window_rule({ match = { class = "steam" }, immediate = true })
+hl.window_rule({ match = { class = "^(gamescope)$" }, immediate = true, idle_inhibit = "always" })
+hl.window_rule({ match = { class = "^(steam_app_.*)$" }, immediate = true })
+hl.window_rule({ match = { title = ".*\\.exe" }, immediate = true })
+hl.window_rule({ match = { title = ".*minecraft.*" }, immediate = true })
+hl.window_rule({ match = { class = "^(retroarch)$" }, immediate = true, idle_inhibit = "fullscreen" })
+hl.window_rule({ match = { class = "^(mgba-qt)$" }, idle_inhibit = "fullscreen" })

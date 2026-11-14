@@ -18,3 +18,58 @@ require("binds.resize")
 require("binds.system")
 require("rules.window_rules")
 require("rules.workspaces")
+
+-- Load persisted visual overrides from ~/.local/state/twili/hypr_overrides.conf (if present)
+local function load_visual_overrides()
+    local state_home = os.getenv("XDG_STATE_HOME")
+    if not state_home or state_home == "" then
+        local home = os.getenv("HOME")
+        if not home or home == "" then return end
+        state_home = home .. "/.local/state"
+    end
+
+    local f = io.open(state_home .. "/twili/hypr_overrides.conf", "r")
+    if not f then return end
+
+    local cfg = {}
+    for line in f:lines() do
+        local trimmed = line:match("^%s*(.-)%s*$")
+        if trimmed ~= "" and trimmed:sub(1, 1) ~= "#" then
+            local key_path, raw_val = trimmed:match("^([%w_:]+)%s*=%s*(.+)$")
+            if key_path and raw_val then
+                local val
+                if raw_val == "true" then
+                    val = true
+                elseif raw_val == "false" then
+                    val = false
+                else
+                    val = tonumber(raw_val) or raw_val
+                end
+
+                local parts = {}
+                for part in key_path:gmatch("[^:]+") do
+                    table.insert(parts, part)
+                end
+
+                if #parts >= 2 then
+                    local cursor = cfg
+                    for i = 1, #parts - 1 do
+                        local k = parts[i]
+                        if type(cursor[k]) ~= "table" then
+                            cursor[k] = {}
+                        end
+                        cursor = cursor[k]
+                    end
+                    cursor[parts[#parts]] = val
+                end
+            end
+        end
+    end
+    f:close()
+
+    if next(cfg) ~= nil and hl and hl.config then
+        hl.config(cfg)
+    end
+end
+
+pcall(load_visual_overrides)
