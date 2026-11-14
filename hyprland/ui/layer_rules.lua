@@ -4,64 +4,29 @@
 hl.layer_rule({
     match = { namespace = "^twili:.*" },
     no_anim = true,
-    blur = true,
-    ignore_alpha = 0.25,
 })
 
-hl.layer_rule({
-    match = { namespace = "twili:bar" },
-    no_anim = true,
-    blur = true,
-    ignore_alpha = 0.25,
-})
+-- Targeted Kawase blur on floating and translucent shell surfaces.
+-- Eliminates redundant double-blur passes on overlays (e.g. twili:dashboard sits on
+-- already-blurred twili:bar notch) and heavy 60fps animations (twili:visualizer).
+local blurred_surfaces = {
+    "twili:bar",
+    "twili:launcher",
+    "twili:session",
+    "twili:quicksettings",
+    "twili:notifications",
+    "twili:wallpaper-drawer",
+    "twili:dynamic-island",
+    "twili-bar",
+    "twili-panel",
+}
 
-hl.layer_rule({
-    match = { namespace = "twili:dashboard" },
-    no_anim = true,
-    blur = true,
-    ignore_alpha = 0.25,
-})
+for _, ns in ipairs(blurred_surfaces) do
+    hl.layer_rule({
+        match = { namespace = ns },
+        blur = true,
+        ignore_alpha = 0.35,
+    })
+end
 
-hl.layer_rule({
-    match = { namespace = "twili:session" },
-    no_anim = true,
-    blur = true,
-    ignore_alpha = 0.25,
-})
-
-hl.layer_rule({
-    match = { namespace = "twili:quicksettings" },
-    no_anim = true,
-    blur = true,
-    ignore_alpha = 0.25,
-})
-
-hl.layer_rule({
-    match = { namespace = "twili:notifications" },
-    no_anim = true,
-    blur = true,
-    ignore_alpha = 0.25,
-})
-
-hl.layer_rule({
-    match = { namespace = "twili:launcher" },
-    no_anim = true,
-    blur = true,
-    ignore_alpha = 0.25,
-})
-
--- Legacy compatibility
-hl.layer_rule({
-    match = { namespace = "twili-bar" },
-    no_anim = true,
-    blur = true,
-    ignore_alpha = 0.25,
-})
-
-hl.layer_rule({
-    match = { namespace = "twili-panel" },
-    no_anim = true,
-    blur = true,
-    ignore_alpha = 0.25,
-})
 
