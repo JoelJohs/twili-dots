@@ -32,7 +32,7 @@ hl.bind(
 
 -- Pseudotile
 hl.bind(
-    CONFIG.keys.mainMod .. " + P",
+    CONFIG.keys.mainMod .. " + ALT + P",
     hl.dsp.window.pseudo()
 )
 

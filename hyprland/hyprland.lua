@@ -32,11 +32,14 @@ local function load_visual_overrides()
     if not f then return end
 
     local cfg = {}
+    local monitor_rules = {}
     for line in f:lines() do
         local trimmed = line:match("^%s*(.-)%s*$")
         if trimmed ~= "" and trimmed:sub(1, 1) ~= "#" then
             local key_path, raw_val = trimmed:match("^([%w_:]+)%s*=%s*(.+)$")
-            if key_path and raw_val then
+            if key_path == "monitor" and raw_val then
+                table.insert(monitor_rules, raw_val)
+            elseif key_path and raw_val then
                 local val
                 if raw_val == "true" then
                     val = true
@@ -69,6 +72,11 @@ local function load_visual_overrides()
 
     if next(cfg) ~= nil and hl and hl.config then
         hl.config(cfg)
+    end
+    if hl and hl.dsp and hl.dsp.exec_raw then
+        for _, rule in ipairs(monitor_rules) do
+            hl.dsp.exec_raw("keyword monitor " .. rule)
+        end
     end
 end
 

@@ -93,3 +93,14 @@ hl.bind(
     CONFIG.keys.mainMod .. " + TAB",
     hl.dsp.exec_cmd("quickshell ipc call overview toggle")
 )
+
+-- SUPER + P / XF86Display → Selector Multi-Monitor
+hl.bind(
+    CONFIG.keys.mainMod .. " + P",
+    hl.dsp.exec_cmd("quickshell ipc call display toggle")
+)
+
+hl.bind(
+    "XF86Display",
+    hl.dsp.exec_cmd("quickshell ipc call display toggle")
+)
