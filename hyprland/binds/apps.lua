@@ -87,3 +87,9 @@ hl.bind(
     CONFIG.keys.mainMod .. " + SHIFT + F",
     hl.dsp.exec_cmd("quickshell ipc call focus toggle")
 )
+
+-- SUPER + TAB → Grid Exposé / Overview Espacial
+hl.bind(
+    CONFIG.keys.mainMod .. " + TAB",
+    hl.dsp.exec_cmd("quickshell ipc call overview toggle")
+)
