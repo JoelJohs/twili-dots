@@ -3,6 +3,7 @@
 # Twili Unified Capture, OCR & Recording Helper
 # Supports:
 #   screenshot.sh region                 -> slurp + grim + wl-copy + notify
+#   screenshot.sh area-review            -> slurp + grim (/tmp) + swappy (edit/save/copy)
 #   screenshot.sh window                 -> hyprctl activewindow + grim + wl-copy + notify
 #   screenshot.sh full | screen          -> focused monitor grim + wl-copy + notify
 #   screenshot.sh ocr                    -> slurp + grim + tesseract + wl-copy + notify
@@ -112,7 +113,25 @@ exec 200>"$LOCKFILE"
 flock -n 200 || exit 0
 trap 'rm -f "$LOCKFILE"' EXIT INT TERM
 
-if { [ "$MODE" = "region" ] || [ "$MODE" = "ocr" ]; } && pgrep -x slurp >/dev/null 2>&1; then
+if { [ "$MODE" = "region" ] || [ "$MODE" = "area-review" ] || [ "$MODE" = "ocr" ]; } && pgrep -x slurp >/dev/null 2>&1; then
+    exit 0
+fi
+
+# ── Area Review / Annotation (Caelestia-style swappy) ────────
+if [ "$MODE" = "area-review" ]; then
+    GEOM="$(slurp 2>/dev/null || true)"
+    if [ -z "$GEOM" ]; then
+        exit 0
+    fi
+    TMPFILE="$(mktemp --tmpdir twili_area_XXXXXX.png)"
+    trap 'rm -f "$LOCKFILE" "$TMPFILE"' EXIT INT TERM
+    grim -g "$GEOM" "$TMPFILE"
+    if command -v swappy >/dev/null 2>&1; then
+        swappy -f "$TMPFILE"
+    else
+        wl-copy < "$TMPFILE"
+        notify-send -a "Twili Notify" -i camera "Captura de área" "Copiada al portapapeles (sin guardar). Instala swappy para editar/decidir guardar."
+    fi
     exit 0
 fi
 

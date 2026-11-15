@@ -105,13 +105,19 @@ hl.bind(
     hl.dsp.exec_cmd("quickshell ipc call display toggle")
 )
 
--- Print / SUPER + SHIFT + S → Modal unificado de Captura, OCR y Grabación
+-- Print / SUPER + SHIFT + S → Captura de área directa + editor/guardar/copiar (swappy)
 hl.bind(
     "Print",
-    hl.dsp.exec_cmd("quickshell ipc call capture toggle")
+    hl.dsp.exec_cmd("~/.config/hypr/binds/screenshot.sh area-review")
 )
 
 hl.bind(
     CONFIG.keys.mainMod .. " + SHIFT + S",
+    hl.dsp.exec_cmd("~/.config/hypr/binds/screenshot.sh area-review")
+)
+
+-- SUPER + Print → Modal unificado de Captura, OCR y Grabación
+hl.bind(
+    CONFIG.keys.mainMod .. " + Print",
     hl.dsp.exec_cmd("quickshell ipc call capture toggle")
 )
