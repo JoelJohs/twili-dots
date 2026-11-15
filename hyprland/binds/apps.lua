@@ -104,3 +104,14 @@ hl.bind(
     "XF86Display",
     hl.dsp.exec_cmd("quickshell ipc call display toggle")
 )
+
+-- Print / SUPER + SHIFT + S → Modal unificado de Captura, OCR y Grabación
+hl.bind(
+    "Print",
+    hl.dsp.exec_cmd("quickshell ipc call capture toggle")
+)
+
+hl.bind(
+    CONFIG.keys.mainMod .. " + SHIFT + S",
+    hl.dsp.exec_cmd("quickshell ipc call capture toggle")
+)

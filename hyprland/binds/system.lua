@@ -6,12 +6,6 @@ hl.bind(
     hl.dsp.exec_cmd("hyprpicker -a")
 )
 
--- Screenshot (region with Print)
-hl.bind(
-    "Print",
-    hl.dsp.exec_cmd("~/.config/hypr/binds/screenshot.sh region")
-)
-
 -- Screenshot (full screen with Shift + Print)
 hl.bind(
     "SHIFT + Print",
