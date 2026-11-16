@@ -15,7 +15,7 @@ hl.bind(
 -- Lock screen
 hl.bind(
     CONFIG.keys.mainMod .. " + L",
-    hl.dsp.exec_cmd("pidof hyprlock || hyprlock")
+    hl.dsp.exec_cmd("quickshell ipc call lock lock || pidof hyprlock || hyprlock")
 )
 
 -- Lock screen (fallback explícito)
