@@ -18,6 +18,13 @@ hl.bind(
     hl.dsp.exec_cmd("quickshell ipc call lock lock || pidof hyprlock || hyprlock")
 )
 
+-- Lock screen on laptop lid close
+hl.bind(
+    "switch:on:Lid Switch",
+    hl.dsp.exec_cmd("quickshell ipc call lock lock || pidof hyprlock || hyprlock"),
+    { locked = true }
+)
+
 -- Lock screen (fallback explícito)
 hl.bind(
     CONFIG.keys.mainMod .. " + SHIFT + L",
