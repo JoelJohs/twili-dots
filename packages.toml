@@ -48,6 +48,7 @@ swappy = "latest"
 polkit-kde-agent = "latest"
 libnotify = "latest"
 ffmpeg = "latest"
+ttf-firacode-nerd = "latest"
 
 [packages.aur]
 paru = "latest"
