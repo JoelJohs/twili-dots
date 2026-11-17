@@ -7,7 +7,7 @@
     "reopenAtLastSelection": false
   },
   "paths": {
-    "wallpaper": "~/Pictures/Wallpapers",
+    "wallpaper": "~/.local/share/twili/wallpapers",
     "videoWallpaper": "~/videowalls",
     "cache": "",
     "templates": "",
