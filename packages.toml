@@ -62,73 +62,78 @@ paru = "latest"
 "twili-shell.service" = { enabled = true, active = true }
 
 [dotfiles.twili_shell_service]
-source = "src/systemd/user/twili-shell.service"
+source = "systemd/user/twili-shell.service"
 target = "$XDG_CONFIG_HOME/systemd/user/twili-shell.service"
 
-
 [dotfiles.twili_wallpaper_guard_service]
-source = "src/systemd/user/twili-wallpaper-guard.service"
+source = "systemd/user/twili-wallpaper-guard.service"
 target = "$XDG_CONFIG_HOME/systemd/user/twili-wallpaper-guard.service"
 
 [dotfiles.hypr_main]
-source = "src/hyprland/files/hyprland.lua"
+source = "hyprland/hyprland.lua"
 target = "$XDG_CONFIG_HOME/hypr/hyprland.lua"
 
 [dotfiles.hypr_core]
-source = "src/hyprland/files/core"
+source = "hyprland/core"
 target = "$XDG_CONFIG_HOME/hypr/core"
 
 [dotfiles.hypr_binds]
-source = "src/hyprland/files/binds"
+source = "hyprland/binds"
 target = "$XDG_CONFIG_HOME/hypr/binds"
 
 [dotfiles.hypr_ui]
-source = "src/hyprland/files/ui"
+source = "hyprland/ui"
 target = "$XDG_CONFIG_HOME/hypr/ui"
 
 [dotfiles.hypr_rules]
-source = "src/hyprland/files/rules"
+source = "hyprland/rules"
 target = "$XDG_CONFIG_HOME/hypr/rules"
 
 [dotfiles.hypr_scheme_default]
-source = "src/hyprland/files/scheme/default.lua"
+source = "hyprland/scheme/default.lua"
 target = "$XDG_CONFIG_HOME/hypr/scheme/default.lua"
 
 [dotfiles.hypr_shaders]
-source = "src/hyprland/files/shaders"
+source = "hyprland/shaders"
 target = "$XDG_CONFIG_HOME/hypr/shaders"
 
 [dotfiles.skwd_wall]
-source = "src/skwd-wall/files/config.json"
+source = "skwd-wall/config.json"
 target = "$XDG_CONFIG_HOME/skwd-wall/config.json"
 
+[dotfiles.skwd_wall_bin]
+source = "bin/skwd-wall"
+target = "$HOME/.local/bin/skwd-wall"
+mode = "0755"
+
 [dotfiles.uwsm_env]
-source = "src/uwsm/files/env"
+source = "uwsm/env"
 target = "$XDG_CONFIG_HOME/uwsm/env"
 
 [dotfiles.kitty]
-source = "src/kitty/files/kitty.conf"
+source = "kitty/kitty.conf"
 target = "$XDG_CONFIG_HOME/kitty/kitty.conf"
 
-[dotfiles.quickshell]
-source = "src/quickshell/files"
-target = "$XDG_CONFIG_HOME/quickshell"
-
 [dotfiles.hyprlock]
-source = "src/hyprland/files/hyprlock.conf"
+source = "hyprland/hyprlock.conf"
 target = "$XDG_CONFIG_HOME/hypr/hyprlock.conf"
 
 [dotfiles.mangohud]
-source = "src/mangohud/files/MangoHud.conf"
+source = "mangohud/MangoHud.conf"
 target = "$XDG_CONFIG_HOME/MangoHud/MangoHud.conf"
 
 [dotfiles.gamemode]
-source = "src/gamemode/files/gamemode.ini"
+source = "gamemode/gamemode.ini"
 target = "$XDG_CONFIG_HOME/gamemode.ini"
 
 [dotfiles.retroarch]
-source = "src/retroarch/files/retroarch.cfg"
+source = "retroarch/retroarch.cfg"
 target = "$XDG_CONFIG_HOME/retroarch/retroarch.cfg"
+
+[dotfiles.wifi_powersave]
+source = "networkmanager/wifi-powersave-off.conf"
+target = "/etc/NetworkManager/conf.d/wifi-powersave-off.conf"
+privileged = true
 
 [directories]
 paths = [
