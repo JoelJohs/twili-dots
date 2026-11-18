@@ -64,76 +64,101 @@ paru = "latest"
 [dotfiles.twili_shell_service]
 source = "systemd/user/twili-shell.service"
 target = "$XDG_CONFIG_HOME/systemd/user/twili-shell.service"
+component = "shell"
 
 [dotfiles.twili_wallpaper_guard_service]
 source = "systemd/user/twili-wallpaper-guard.service"
 target = "$XDG_CONFIG_HOME/systemd/user/twili-wallpaper-guard.service"
+component = "shell"
 
 [dotfiles.hypr_main]
 source = "hyprland/hyprland.lua"
 target = "$XDG_CONFIG_HOME/hypr/hyprland.lua"
+component = "hyprland"
 
 [dotfiles.hypr_core]
 source = "hyprland/core"
 target = "$XDG_CONFIG_HOME/hypr/core"
+component = "hyprland"
 
 [dotfiles.hypr_binds]
 source = "hyprland/binds"
 target = "$XDG_CONFIG_HOME/hypr/binds"
+component = "hyprland"
 
 [dotfiles.hypr_ui]
 source = "hyprland/ui"
 target = "$XDG_CONFIG_HOME/hypr/ui"
+component = "hyprland"
 
 [dotfiles.hypr_rules]
 source = "hyprland/rules"
 target = "$XDG_CONFIG_HOME/hypr/rules"
+component = "hyprland"
 
 [dotfiles.hypr_scheme_default]
 source = "hyprland/scheme/default.lua"
 target = "$XDG_CONFIG_HOME/hypr/scheme/default.lua"
+component = "hyprland"
 
 [dotfiles.hypr_shaders]
 source = "hyprland/shaders"
 target = "$XDG_CONFIG_HOME/hypr/shaders"
+component = "hyprland"
 
 [dotfiles.skwd_wall]
 source = "skwd-wall/config.json"
 target = "$XDG_CONFIG_HOME/skwd-wall/config.json"
+component = "wallpapers"
 
 [dotfiles.skwd_wall_bin]
 source = "bin/skwd-wall"
 target = "$HOME/.local/bin/skwd-wall"
 mode = "0755"
+component = "wallpapers"
 
 [dotfiles.uwsm_env]
 source = "uwsm/env"
 target = "$XDG_CONFIG_HOME/uwsm/env"
+component = "hyprland"
 
 [dotfiles.kitty]
 source = "kitty/kitty.conf"
 target = "$XDG_CONFIG_HOME/kitty/kitty.conf"
+component = "kitty"
 
 [dotfiles.hyprlock]
 source = "hyprland/hyprlock.conf"
 target = "$XDG_CONFIG_HOME/hypr/hyprlock.conf"
+component = "hyprland"
 
 [dotfiles.mangohud]
 source = "mangohud/MangoHud.conf"
 target = "$XDG_CONFIG_HOME/MangoHud/MangoHud.conf"
+component = "gaming"
+optional = true
+packages = ["mangohud"]
 
 [dotfiles.gamemode]
 source = "gamemode/gamemode.ini"
 target = "$XDG_CONFIG_HOME/gamemode.ini"
+component = "gaming"
+optional = true
+packages = ["gamemode"]
 
 [dotfiles.retroarch]
 source = "retroarch/retroarch.cfg"
 target = "$XDG_CONFIG_HOME/retroarch/retroarch.cfg"
+component = "gaming"
+optional = true
+packages = ["retroarch"]
 
 [dotfiles.wifi_powersave]
 source = "networkmanager/wifi-powersave-off.conf"
 target = "/etc/NetworkManager/conf.d/wifi-powersave-off.conf"
 privileged = true
+component = "network"
+optional = true
 
 [directories]
 paths = [
