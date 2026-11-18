@@ -61,8 +61,7 @@
     {
       "name": "kde",
       "template": "kde-colors.colors",
-      "output": "~/.local/share/color-schemes/SkwdMatugen.colors",
-      "reload": "~/.config/skwd-wall/scripts/reload-kde.sh"
+      "output": "~/.local/share/color-schemes/SkwdMatugen.colors"
     },
     {
       "name": "vscode",

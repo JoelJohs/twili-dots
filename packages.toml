@@ -3,6 +3,7 @@ schema_version = 1
 
 [packages.pacman]
 hyprland = "latest"
+uwsm = "latest"
 hyprlock = "latest"
 kitty = "latest"
 matugen = "latest"
@@ -47,6 +48,7 @@ tesseract-data-eng = "latest"
 swappy = "latest"
 polkit-kde-agent = "latest"
 libnotify = "latest"
+jq = "latest"
 ffmpeg = "latest"
 ttf-firacode-nerd = "latest"
 

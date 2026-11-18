@@ -39,7 +39,7 @@
   "resizer": {
     "rules": [
       {
-        "name": "(Bitwarden",
+        "name": "Bitwarden",
         "matchType": "titleContains",
         "width": "20%",
         "height": "54%",
