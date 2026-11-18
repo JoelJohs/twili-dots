@@ -28,3 +28,19 @@ hl.bind(
     CONFIG.keys.mainMod .. " + SHIFT + RETURN",
     hl.dsp.exec_cmd("kitty --class kitty-scratchpad")
 )
+
+-- Special workspace toggles (via twili-cli)
+hl.bind(
+    CONFIG.keys.mainMod .. " + ALT + C",
+    hl.dsp.exec_cmd("twili toggle communication")
+)
+
+hl.bind(
+    CONFIG.keys.mainMod .. " + ALT + M",
+    hl.dsp.exec_cmd("twili toggle music")
+)
+
+hl.bind(
+    CONFIG.keys.mainMod .. " + ALT + S",
+    hl.dsp.exec_cmd("twili toggle sysmon")
+)

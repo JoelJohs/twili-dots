@@ -105,9 +105,9 @@ hl.bind(
     hl.dsp.exec_cmd("quickshell ipc call display toggle")
 )
 
--- Print / SUPER + SHIFT + S → Captura de área directa + editor/guardar/copiar (swappy)
+-- ALT + Print / SUPER + SHIFT + S → Captura de área directa + editor/guardar/copiar (swappy)
 hl.bind(
-    "Print",
+    "ALT + Print",
     hl.dsp.exec_cmd("~/.config/hypr/binds/screenshot.sh area-review")
 )
 
@@ -120,4 +120,22 @@ hl.bind(
 hl.bind(
     CONFIG.keys.mainMod .. " + Print",
     hl.dsp.exec_cmd("quickshell ipc call capture toggle")
+)
+
+-- SUPER + ALT + R → Grabación de región con audio (toggle)
+hl.bind(
+    CONFIG.keys.mainMod .. " + ALT + R",
+    hl.dsp.exec_cmd("twili record -r -s")
+)
+
+-- SUPER + SHIFT + W → Wallpaper aleatorio (>=80% resolución del monitor)
+hl.bind(
+    CONFIG.keys.mainMod .. " + SHIFT + W",
+    hl.dsp.exec_cmd("twili wallpaper set -r")
+)
+
+-- SUPER + ALT + T → Esquema de color aleatorio
+hl.bind(
+    CONFIG.keys.mainMod .. " + ALT + T",
+    hl.dsp.exec_cmd("twili scheme set -r")
 )

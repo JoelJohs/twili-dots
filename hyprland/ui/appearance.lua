@@ -36,7 +36,7 @@ hl.config({
     misc = {
         disable_hyprland_logo        = true,
         disable_splash_rendering     = true,
-        force_default_wallpaper      = -1,
+        force_default_wallpaper      = 0,
         animate_manual_resizes       = false,
         animate_mouse_windowdragging = false,
         on_focus_under_fullscreen    = 2,

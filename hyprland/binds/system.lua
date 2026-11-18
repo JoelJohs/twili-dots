@@ -6,10 +6,15 @@ hl.bind(
     hl.dsp.exec_cmd("hyprpicker -a")
 )
 
--- Screenshot (full screen with Shift + Print)
+-- Screenshot (full screen with Shift + Print, frozen region with Print)
 hl.bind(
     "SHIFT + Print",
-    hl.dsp.exec_cmd("~/.config/hypr/binds/screenshot.sh full")
+    hl.dsp.exec_cmd("twili screenshot")
+)
+
+hl.bind(
+    "Print",
+    hl.dsp.exec_cmd("twili screenshot -r -f")
 )
 
 -- Lock screen

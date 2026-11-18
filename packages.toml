@@ -60,6 +60,17 @@ paru = "latest"
 "skwd-daemon.service" = { enabled = true, active = true }
 "twili-wallpaper-guard.service" = { enabled = true, active = true }
 "twili-shell.service" = { enabled = true, active = true }
+"twili-resizer.service" = { enabled = true, active = true }
+
+[dotfiles.twili_resizer_service]
+source = "systemd/user/twili-resizer.service"
+target = "$XDG_CONFIG_HOME/systemd/user/twili-resizer.service"
+component = "hyprland"
+
+[dotfiles.twili_cli_config]
+source = "twili/cli.json"
+target = "$XDG_CONFIG_HOME/twili/cli.json"
+component = "hyprland"
 
 [dotfiles.twili_shell_service]
 source = "systemd/user/twili-shell.service"

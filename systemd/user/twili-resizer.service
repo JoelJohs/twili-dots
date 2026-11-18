@@ -1,0 +1,13 @@
+[Unit]
+Description=Twili Hyprland Dynamic Window Resizer
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/twili resizer --daemon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

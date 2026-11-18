@@ -1,0 +1,64 @@
+{
+  "toggles": {
+    "communication": {
+      "discord": {
+        "enable": true,
+        "match": [{ "class": "discord" }, { "class": "vesktop" }],
+        "command": ["discord"],
+        "move": true
+      },
+      "telegram": {
+        "enable": true,
+        "match": [{ "class": "org.telegram.desktop" }],
+        "command": ["telegram-desktop"],
+        "move": true
+      }
+    },
+    "music": {
+      "spotify": {
+        "enable": true,
+        "match": [{ "class": "Spotify" }, { "initialTitle": "Spotify" }],
+        "command": ["spotify"],
+        "move": true
+      },
+      "youtube-music": {
+        "enable": true,
+        "match": [{ "class": "com.github.th_ch.youtube_music" }],
+        "move": true
+      }
+    },
+    "sysmon": {
+      "btop": {
+        "enable": true,
+        "match": [{ "class": "btop", "title": "btop" }],
+        "command": ["kitty", "--class", "btop", "-T", "btop", "btop"],
+        "move": true
+      }
+    }
+  },
+  "resizer": {
+    "rules": [
+      {
+        "name": "(Bitwarden",
+        "matchType": "titleContains",
+        "width": "20%",
+        "height": "54%",
+        "actions": ["float", "center"]
+      },
+      {
+        "name": "^Extension:.*",
+        "matchType": "titleRegex",
+        "width": "24%",
+        "height": "56%",
+        "actions": ["float", "center"]
+      },
+      {
+        "name": "Authentication Required",
+        "matchType": "titleContains",
+        "width": "30%",
+        "height": "28%",
+        "actions": ["float", "center"]
+      }
+    ]
+  }
+}
