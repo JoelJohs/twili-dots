@@ -1,7 +1,6 @@
 require("core.variables")
 require("core.monitors.laptop")
 require("core.input")
-require("core.env")
 require("core.startup")
 require("ui.appearance")
 require("ui.animations")

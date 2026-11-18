@@ -105,14 +105,9 @@ hl.bind(
     hl.dsp.exec_cmd("quickshell ipc call display toggle")
 )
 
--- ALT + Print / SUPER + SHIFT + S → Captura de área directa + editor/guardar/copiar (swappy)
+-- ALT + Print → Captura de área directa + editor/guardar/copiar (swappy)
 hl.bind(
     "ALT + Print",
-    hl.dsp.exec_cmd("~/.config/hypr/binds/screenshot.sh area-review")
-)
-
-hl.bind(
-    CONFIG.keys.mainMod .. " + SHIFT + S",
     hl.dsp.exec_cmd("~/.config/hypr/binds/screenshot.sh area-review")
 )
 

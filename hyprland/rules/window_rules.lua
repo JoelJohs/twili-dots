@@ -23,8 +23,8 @@ hl.window_rule({ match = { title = "Save As|Open File|Properties|File Upload" },
 hl.window_rule({ match = { tag = "float" }, float = true })
 
 -- Sized floaters
-hl.window_rule({ match = { class = "pavucontrol|blueman-manager" }, float = true, size = { 60, 70 } })
-hl.window_rule({ match = { class = "nm-connection-editor|nmtui" },  float = true, size = { 60, 70 } })
+hl.window_rule({ match = { class = "pavucontrol|blueman-manager" }, float = true, size = "(monitor_w*0.6) (monitor_h*0.7)" })
+hl.window_rule({ match = { class = "nm-connection-editor|nmtui" },  float = true, size = "(monitor_w*0.6) (monitor_h*0.7)" })
 
 -- Bluetooth app
 hl.window_rule({ match = { class = "^(blueberry\\.py)$" }, float = true })
@@ -69,8 +69,8 @@ hl.window_rule({
     pin               = true,
     float             = true,
     keep_aspect_ratio = true,
-    move              = { 73, 72 },
-    size              = { 25, 25 },
+    move              = "(monitor_w*0.98-window_w) (monitor_h*0.97-window_h)",
+    size              = "(monitor_w*0.25) (monitor_h*0.25)",
 })
 
 -- Tiled windows no shadow

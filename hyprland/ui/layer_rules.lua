@@ -29,4 +29,9 @@ for _, ns in ipairs(blurred_surfaces) do
     })
 end
 
+hl.layer_rule({
+    match = { namespace = "selection|wayfreeze|hyprpicker" },
+    animation = "fade",
+})
+
 

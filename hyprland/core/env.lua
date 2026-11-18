@@ -1,4 +1,0 @@
--- Twili environment variables.
--- Migrated to UWSM env files (~/.config/uwsm/env).
--- This file is intentionally empty.
--- Hyprland inherits UWSM session environment at startup.

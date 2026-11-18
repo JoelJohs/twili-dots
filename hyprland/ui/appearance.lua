@@ -41,9 +41,11 @@ hl.config({
         animate_mouse_windowdragging = false,
         on_focus_under_fullscreen    = 2,
         allow_session_lock_restore   = true,
+        middle_click_paste           = false,
         focus_on_activate            = true,
         session_lock_xray            = true,
         mouse_move_enables_dpms      = true,
         key_press_enables_dpms       = true,
+        background_color             = "rgb(" .. strip_hash(CONFIG.color.background) .. ")",
     },
 })
