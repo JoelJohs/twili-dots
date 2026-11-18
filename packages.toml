@@ -124,12 +124,6 @@ source = "skwd-wall/config.json"
 target = "$XDG_CONFIG_HOME/skwd-wall/config.json"
 component = "wallpapers"
 
-[dotfiles.skwd_wall_bin]
-source = "bin/skwd-wall"
-target = "$HOME/.local/bin/skwd-wall"
-mode = "0755"
-component = "wallpapers"
-
 [dotfiles.uwsm_env]
 source = "uwsm/env"
 target = "$XDG_CONFIG_HOME/uwsm/env"

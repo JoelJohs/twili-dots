@@ -108,7 +108,7 @@ hl.bind(
 -- ALT + Print → Captura de área directa + editor/guardar/copiar (swappy)
 hl.bind(
     "ALT + Print",
-    hl.dsp.exec_cmd("~/.config/hypr/binds/screenshot.sh area-review")
+    hl.dsp.exec_cmd("twili screenshot -r -f --swappy")
 )
 
 -- SUPER + Print → Modal unificado de Captura, OCR y Grabación
