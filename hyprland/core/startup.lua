@@ -1,3 +1,7 @@
+-- Environment variables
+-- Prevent XWayland/Vulkan games from freezing when moved across workspaces or off-screen
+hl.env("vk_xwayland_wait_ready", "false")
+
 -- Autostart applications
 -- Each daemon is classified and launched only once.
 -- Services managed by systemd (hypridle, skwd-daemon) are NOT started here.

@@ -40,6 +40,7 @@ hl.config({
         animate_manual_resizes       = false,
         animate_mouse_windowdragging = false,
         on_focus_under_fullscreen    = 2,
+        exit_window_retains_fullscreen = true,
         allow_session_lock_restore   = true,
         middle_click_paste           = false,
         focus_on_activate            = true,
