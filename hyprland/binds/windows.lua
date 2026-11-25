@@ -1,9 +1,9 @@
 -- Window management binds
 
--- Promote focused window to master (master layout)
+-- Swap focused window with master (master layout)
 hl.bind(
     CONFIG.keys.mainMod .. " + BACKSPACE",
-    hl.dsp.layout("swapwithmaster master ignoremaster")
+    hl.dsp.layout("swapwithmaster master")
 )
 
 -- Close (soft)
