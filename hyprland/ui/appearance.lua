@@ -4,9 +4,11 @@ hl.config({
         gaps_in         = CONFIG.layout.gaps_in,
         gaps_out        = CONFIG.layout.gaps_out,
         gaps_workspaces = CONFIG.layout.gaps_workspaces,
-        border_size     = CONFIG.layout.border_size,
-        layout          = CONFIG.layout.layout,
-        allow_tearing   = false,
+        border_size       = CONFIG.layout.border_size,
+        layout            = CONFIG.layout.layout,
+        resize_on_border  = true,
+        no_focus_fallback = true,
+        allow_tearing     = true, -- Required for `immediate = true` game window rules
 
         col = {
             active_border   = "rgba(" .. strip_hash(CONFIG.color.primary) .. "e6)",

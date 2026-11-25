@@ -16,10 +16,15 @@ hl.config({
     },
 
     binds = {
-        scroll_event_delay = 0,
+        scroll_event_delay               = 0,
+        hide_special_on_workspace_change = true,
     },
 
     cursor = {
         hotspot_padding = 1,
+    },
+
+    xwayland = {
+        force_zero_scaling = true,
     },
 })

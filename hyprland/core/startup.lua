@@ -4,7 +4,7 @@ hl.env("vk_xwayland_wait_ready", "false")
 
 -- Autostart applications
 -- Each daemon is classified and launched only once.
--- Services managed by systemd (hypridle, skwd-daemon) are NOT started here.
+-- Services managed by systemd (skwd-daemon, twili-*) and Twili Settings (hypridle) are NOT started here.
 hl.on("hyprland.start", function()
     -- Bluetooth media keys forwarding
     hl.exec_cmd("mpris-proxy")
@@ -17,7 +17,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
 
     -- Cursor theme (Hyprland + GTK)
-    hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 24")
-    hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Classic'")
-    hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size 24")
+    hl.exec_cmd("hyprctl setcursor " .. CONFIG.cursor.theme .. " " .. CONFIG.cursor.size)
+    hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme '" .. CONFIG.cursor.theme .. "'")
+    hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size " .. CONFIG.cursor.size)
 end)

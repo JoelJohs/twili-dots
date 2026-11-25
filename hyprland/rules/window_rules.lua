@@ -1,5 +1,8 @@
 -- Window rules for Twili (consolidated)
 
+-- Disable window blur globally by default (Vega 3 GPU budget; re-enabled only on kitty)
+hl.window_rule({ match = { class = ".*" }, no_blur = true })
+
 -- Center floating native windows
 hl.window_rule({ match = { float = true, xwayland = false }, center = true })
 
@@ -11,20 +14,21 @@ hl.window_rule({
     max_size = { 960, 640 },
 })
 hl.window_rule({
-    match = { class = "^(xdg-desktop-portal-.*|org.kde.kdialog.*|file-roller.*)$" },
+    match = { class = "^(xdg-desktop-portal-.*|org\\.freedesktop\\.impl\\.portal\\.desktop\\.kde|org\\.kde\\.kdialog.*|file-roller.*)$" },
     float = true,
     center = true,
     max_size = { 960, 640 },
 })
 
--- Float dialogs
+-- Float dialogs & quick image/capture tools
 hl.window_rule({ match = { class = "yad|zenity|blueman-manager" }, tag = "+float" })
 hl.window_rule({ match = { title = "Save As|Open File|Properties|File Upload" }, tag = "+float" })
 hl.window_rule({ match = { tag = "float" }, float = true })
+hl.window_rule({ match = { class = "^(imv|swappy)$" }, float = true, opaque = true })
 
 -- Sized floaters
-hl.window_rule({ match = { class = "pavucontrol|blueman-manager" }, float = true, size = "(monitor_w*0.6) (monitor_h*0.7)" })
-hl.window_rule({ match = { class = "nm-connection-editor|nmtui" },  float = true, size = "(monitor_w*0.6) (monitor_h*0.7)" })
+hl.window_rule({ match = { class = "pavucontrol|org\\.pulseaudio\\.pavucontrol|blueman-manager" }, float = true, center = true, size = "(monitor_w*0.6) (monitor_h*0.7)" })
+hl.window_rule({ match = { class = "nm-connection-editor|nmtui" },  float = true, center = true, size = "(monitor_w*0.6) (monitor_h*0.7)" })
 
 -- Bluetooth app
 hl.window_rule({ match = { class = "^(blueberry\\.py)$" }, float = true })
@@ -46,7 +50,7 @@ hl.window_rule({
 })
 
 -- Liquid Crystal: Terminal calibrated translucency
-hl.window_rule({ match = { class = "^(kitty)$" }, opacity = "0.88 0.80" })
+hl.window_rule({ match = { class = "^(kitty)$" }, opacity = "0.88 0.80", no_blur = false })
 
 -- XWayland popups (ghost windows "win0", "win1")
 hl.window_rule({ match = { xwayland = true, title = "win[0-9]+" }, tag = "+xwl_popup" })
@@ -60,7 +64,7 @@ hl.window_rule({
     no_shadow = true,
     no_blur   = true,
     opaque    = true,
-    rounding  = 10,
+    rounding  = math.min(10, CONFIG.decoration.rounding),
 })
 
 -- Picture-in-Picture
@@ -80,7 +84,7 @@ hl.window_rule({ match = { float = false }, no_shadow = true })
 hl.window_rule({ match = { class = "steam" }, immediate = true })
 hl.window_rule({ match = { class = "^(gamescope)$" }, immediate = true, idle_inhibit = "always" })
 hl.window_rule({ match = { class = "^(steam_app_.*)$" }, immediate = true })
-hl.window_rule({ match = { title = ".*\\.exe" }, immediate = true })
+hl.window_rule({ match = { xwayland = true, title = ".*\\.exe" }, immediate = true })
 hl.window_rule({ match = { title = ".*minecraft.*" }, immediate = true })
 hl.window_rule({ match = { class = "^(retroarch)$" }, immediate = true, idle_inhibit = "fullscreen" })
 hl.window_rule({ match = { class = "^(mgba-qt)$" }, idle_inhibit = "fullscreen" })

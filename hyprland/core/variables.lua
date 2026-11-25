@@ -50,6 +50,10 @@ CONFIG = {
             scroll_factor        = 0.3,
         },
     },
+    cursor = {
+        theme = "Bibata-Modern-Classic",
+        size  = 24,
+    },
 }
 
 -- Load color scheme (prefer generated, fallback to default)

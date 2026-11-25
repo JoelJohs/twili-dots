@@ -7,8 +7,8 @@ hl.layer_rule({
 })
 
 -- Targeted Kawase blur on floating and translucent shell surfaces.
--- Eliminates redundant double-blur passes on overlays (e.g. twili:dashboard sits on
--- already-blurred twili:bar notch) and heavy 60fps animations (twili:visualizer).
+-- Excludes twili:dashboard (already on twili:bar), twili:visualizer (60fps),
+-- and full-screen scrim modals (capture, display, overview) to preserve Vega 3 bandwidth.
 local blurred_surfaces = {
     "twili:bar",
     "twili:launcher",
@@ -17,8 +17,11 @@ local blurred_surfaces = {
     "twili:notifications",
     "twili:wallpaper-drawer",
     "twili:dynamic-island",
-    "twili-bar",
-    "twili-panel",
+    "twili:audio",
+    "twili:connectivity",
+    "twili:glyphpicker",
+    "twili:settings",
+    "twili:cheatsheet",
 }
 
 for _, ns in ipairs(blurred_surfaces) do
