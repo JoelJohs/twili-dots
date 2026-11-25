@@ -73,9 +73,9 @@ local function load_visual_overrides()
     if next(cfg) ~= nil and hl and hl.config then
         hl.config(cfg)
     end
-    if hl and hl.dsp and hl.dsp.exec_raw then
+    if hl and hl.exec_cmd then
         for _, rule in ipairs(monitor_rules) do
-            hl.dsp.exec_raw("keyword monitor " .. rule)
+            hl.exec_cmd("hyprctl keyword monitor " .. rule)
         end
     end
 end

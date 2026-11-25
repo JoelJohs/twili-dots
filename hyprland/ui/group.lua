@@ -11,7 +11,7 @@ hl.config({
         },
         groupbar = {
             enabled     = true,
-            font_family = "Departure Mono",
+            font_family = "FiraCode Nerd Font Mono",
             font_size   = 10,
             gradients           = true,
             gradient_rounding   = 5,

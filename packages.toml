@@ -8,6 +8,7 @@ hyprlock = "latest"
 kitty = "latest"
 matugen = "latest"
 kvantum = "latest"
+qt6ct = "latest"
 quickshell = "latest"
 fish = "latest"
 sysstat = "latest"
@@ -171,6 +172,7 @@ optional = true
 paths = [
     "$XDG_CACHE_HOME/twili",
     "$XDG_STATE_HOME/twili",
+    "$XDG_DATA_HOME/twili/wallpapers",
     "$HOME/.local/bin",
     "$HOME/Pictures/Twili",
     "$HOME/Pictures/Wallpapers",
