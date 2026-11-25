@@ -39,7 +39,7 @@ hl.bind(
 
 -- Center floating window
 hl.bind(
-    CONFIG.keys.mainMod .. " + CTRL + backslash",
+    CONFIG.keys.mainMod .. " + CTRL + C",
     hl.dsp.window.center()
 )
 

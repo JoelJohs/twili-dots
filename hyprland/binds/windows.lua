@@ -50,9 +50,9 @@ hl.bind(
 
 -- Picture-in-Picture (float + pin)
 hl.bind(
-    CONFIG.keys.mainMod .. " + ALT + backslash",
+    CONFIG.keys.mainMod .. " + ALT + V",
     function()
-        hl.dispatch(hl.dsp.window.float())
+        hl.dispatch(hl.dsp.window.float({ action = "on" }))
         hl.dispatch(hl.dsp.window.pin({ action = "on" }))
     end
 )

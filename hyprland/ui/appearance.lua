@@ -6,7 +6,6 @@ hl.config({
         gaps_workspaces = CONFIG.layout.gaps_workspaces,
         border_size       = CONFIG.layout.border_size,
         layout            = CONFIG.layout.layout,
-        resize_on_border  = true,
         no_focus_fallback = true,
         allow_tearing     = true, -- Required for `immediate = true` game window rules
 
