@@ -56,12 +56,10 @@ ttf-firacode-nerd = "latest"
 
 [packages.aur]
 paru = "latest"
-"skwd-daemon-bin" = "latest"
-"skwd-wall" = "latest"
+"mpvpaper" = "latest"
 "bibata-cursor-theme" = "latest"
 
 [services.user]
-"skwd-daemon.service" = { enabled = true, active = true }
 "twili-wallpaper-guard.service" = { enabled = true, active = true }
 "twili-shell.service" = { enabled = true, active = true }
 "twili-resizer.service" = { enabled = true, active = true }
@@ -120,11 +118,6 @@ component = "hyprland"
 source = "hyprland/shaders"
 target = "$XDG_CONFIG_HOME/hypr/shaders"
 component = "hyprland"
-
-[dotfiles.skwd_wall]
-source = "skwd-wall/config.json"
-target = "$XDG_CONFIG_HOME/skwd-wall/config.json"
-component = "wallpapers"
 
 [dotfiles.uwsm_env]
 source = "uwsm/env"

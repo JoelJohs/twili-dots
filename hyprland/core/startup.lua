@@ -4,7 +4,7 @@ hl.env("vk_xwayland_wait_ready", "false")
 
 -- Autostart applications
 -- Each daemon is classified and launched only once.
--- Services managed by systemd (skwd-daemon, twili-*) and Twili Settings (hypridle) are NOT started here.
+-- Services managed by systemd (twili-*) and Twili Settings (hypridle) are NOT started here.
 hl.on("hyprland.start", function()
     -- Bluetooth media keys forwarding
     hl.exec_cmd("mpris-proxy")
