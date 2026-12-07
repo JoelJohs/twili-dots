@@ -58,6 +58,7 @@ ttf-firacode-nerd = "latest"
 paru = "latest"
 "mpvpaper" = "latest"
 "bibata-cursor-theme" = "latest"
+"zen-browser-bin" = "latest"
 
 [services.user]
 "twili-wallpaper-guard.service" = { enabled = true, active = true }

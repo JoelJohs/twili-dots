@@ -4,7 +4,7 @@
 CONFIG = {
     programs = {
         terminal    = "kitty",
-        browser     = "firefox",
+        browser     = "zen-browser",
         fileManager = "dolphin",
         fileManagerSecondary = "thunar",
         editor      = "code",

@@ -45,7 +45,7 @@ hl.window_rule({
 -- Opaque apps (keep standard application windows 100% solid)
 hl.window_rule({ match = { class = "steam|gamescope" }, opaque = true })
 hl.window_rule({
-    match = { class = "^(firefox|thunar|org\\.kde\\.dolphin|google-chrome|chromium|brave-browser|vlc|mpv)$" },
+    match = { class = "^(zen|zen-alpha|zen-beta|firefox|thunar|org\\.kde\\.dolphin|google-chrome|chromium|brave-browser|vlc|mpv)$" },
     opaque = true,
 })
 
