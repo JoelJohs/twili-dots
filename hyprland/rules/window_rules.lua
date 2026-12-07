@@ -45,12 +45,14 @@ hl.window_rule({
 -- Opaque apps (keep standard application windows 100% solid)
 hl.window_rule({ match = { class = "steam|gamescope" }, opaque = true })
 hl.window_rule({
-    match = { class = "^(zen|zen-alpha|zen-beta|firefox|thunar|org\\.kde\\.dolphin|google-chrome|chromium|brave-browser|vlc|mpv)$" },
+    match = { class = "^(firefox|thunar|org\\.kde\\.dolphin|google-chrome|chromium|brave-browser|vlc|mpv)$" },
     opaque = true,
 })
 
 -- Liquid Crystal: Terminal calibrated translucency
 hl.window_rule({ match = { class = "^(kitty)$" }, opacity = "0.88 0.80", no_blur = false })
+-- Liquid Crystal: Zen Browser per-surface alpha (opacity stays 1.0 so videos/media remain solid)
+hl.window_rule({ match = { class = "^(zen|zen-alpha|zen-beta)$" }, no_blur = false })
 
 -- XWayland popups (ghost windows "win0", "win1")
 hl.window_rule({ match = { xwayland = true, title = "win[0-9]+" }, tag = "+xwl_popup" })
