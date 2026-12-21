@@ -28,11 +28,6 @@ thunar = "latest"
 mpv = "latest"
 imv = "latest"
 rustup = "latest"
-mangohud = "latest"
-gamemode = "latest"
-retroarch = "latest"
-mgba-qt = "latest"
-libretro-shaders-slang = "latest"
 power-profiles-daemon = "latest"
 hypridle = "latest"
 hyprsunset = "latest"
@@ -154,7 +149,7 @@ source = "retroarch/retroarch.cfg"
 target = "$XDG_CONFIG_HOME/retroarch/retroarch.cfg"
 component = "gaming"
 optional = true
-packages = ["retroarch"]
+packages = ["retroarch", "mgba-qt", "libretro-shaders-slang"]
 
 [dotfiles.wifi_powersave]
 source = "networkmanager/wifi-powersave-off.conf"
