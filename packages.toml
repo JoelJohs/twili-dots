@@ -12,6 +12,7 @@ qt6ct = "latest"
 breeze-icons = "latest"
 quickshell = "latest"
 fish = "latest"
+starship = "latest"
 sysstat = "latest"
 cava = "latest"
 wireplumber = "latest"
@@ -132,6 +133,16 @@ component = "hyprland"
 [dotfiles.kitty]
 source = "kitty/kitty.conf"
 target = "$XDG_CONFIG_HOME/kitty/kitty.conf"
+component = "kitty"
+
+[dotfiles.starship]
+source = "starship/starship.toml"
+target = "$XDG_CONFIG_HOME/starship.toml"
+component = "kitty"
+
+[dotfiles.fish_starship]
+source = "fish/conf.d/twili-starship.fish"
+target = "$XDG_CONFIG_HOME/fish/conf.d/twili-starship.fish"
 component = "kitty"
 
 [dotfiles.hyprlock]
