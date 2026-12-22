@@ -9,6 +9,7 @@ kitty = "latest"
 matugen = "latest"
 kvantum = "latest"
 qt6ct = "latest"
+breeze-icons = "latest"
 quickshell = "latest"
 fish = "latest"
 sysstat = "latest"
@@ -18,6 +19,8 @@ bluez-utils = "latest"
 networkmanager = "latest"
 dnsmasq = "latest"
 iptables = "latest"
+hostapd = "latest"
+iw = "latest"
 dolphin = "latest"
 kio = "latest"
 kio-extras = "latest"
@@ -54,6 +57,7 @@ paru = "latest"
 "mpvpaper" = "latest"
 "bibata-cursor-theme" = "latest"
 "zen-browser-bin" = "latest"
+"linux-wifi-hotspot" = "latest"
 
 [services.user]
 "twili-wallpaper-guard.service" = { enabled = true, active = true }
@@ -118,6 +122,11 @@ component = "hyprland"
 [dotfiles.uwsm_env]
 source = "uwsm/env"
 target = "$XDG_CONFIG_HOME/uwsm/env"
+component = "hyprland"
+
+[dotfiles.qt6ct]
+source = "qt6ct/qt6ct.conf"
+target = "$XDG_CONFIG_HOME/qt6ct/qt6ct.conf"
 component = "hyprland"
 
 [dotfiles.kitty]
