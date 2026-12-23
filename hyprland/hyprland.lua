@@ -17,7 +17,6 @@ require("binds.media")
 require("binds.resize")
 require("binds.system")
 require("rules.window_rules")
-require("rules.workspaces")
 
 -- Load persisted visual overrides from ~/.local/state/twili/hypr_overrides.conf (if present)
 local function load_visual_overrides()
