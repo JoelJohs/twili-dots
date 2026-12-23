@@ -14,7 +14,11 @@ hl.config({
             font_family = "FiraCode Nerd Font Mono",
             font_size   = 10,
             gradients           = true,
-            gradient_rounding   = 5,
+            gradient_rounding   = 10,
+            gradient_round_only_edges = false,
+            indicator_height    = 0,
+            gaps_in             = 4,
+            gaps_out            = 4,
             height              = 20,
             text_color          = "rgb(" .. strip_hash(CONFIG.color.onSurface) .. ")",
             col = {
