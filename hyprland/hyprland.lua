@@ -81,18 +81,19 @@ local function load_visual_overrides()
             end
             if parts[1] then
                 if parts[2] == "disable" then
-                    hl.monitor({ output = parts[1], disabled = true })
+                    if not parts[1]:match("^eDP") then
+                        hl.monitor({ output = parts[1], disabled = true, mirror = "" })
+                    end
                 else
-                    local m = {
+                    local mirror_val = (parts[5] == "mirror" and parts[6]) and parts[6] or ""
+                    hl.monitor({
                         output = parts[1],
+                        disabled = false,
                         mode = parts[2] or "preferred",
                         position = parts[3] or "auto",
                         scale = tonumber(parts[4]) or 1,
-                    }
-                    if parts[5] == "mirror" and parts[6] then
-                        m.mirror = parts[6]
-                    end
-                    hl.monitor(m)
+                        mirror = mirror_val,
+                    })
                 end
             end
         end
