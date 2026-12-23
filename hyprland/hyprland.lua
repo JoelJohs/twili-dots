@@ -73,9 +73,28 @@ local function load_visual_overrides()
     if next(cfg) ~= nil and hl and hl.config then
         hl.config(cfg)
     end
-    if hl and hl.exec_cmd then
+    if hl and hl.monitor then
         for _, rule in ipairs(monitor_rules) do
-            hl.exec_cmd("hyprctl keyword monitor " .. rule)
+            local parts = {}
+            for p in rule:gmatch("[^,]+") do
+                parts[#parts + 1] = p:match("^%s*(.-)%s*$")
+            end
+            if parts[1] then
+                if parts[2] == "disable" then
+                    hl.monitor({ output = parts[1], disabled = true })
+                else
+                    local m = {
+                        output = parts[1],
+                        mode = parts[2] or "preferred",
+                        position = parts[3] or "auto",
+                        scale = tonumber(parts[4]) or 1,
+                    }
+                    if parts[5] == "mirror" and parts[6] then
+                        m.mirror = parts[6]
+                    end
+                    hl.monitor(m)
+                end
+            end
         end
     end
 end
