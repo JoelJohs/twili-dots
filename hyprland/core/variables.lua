@@ -13,8 +13,8 @@ CONFIG = {
         mainMod = "SUPER",
     },
     layout = {
-        gaps_in          = 5,
-        gaps_out         = 10,
+        gaps_in          = 4,
+        gaps_out         = 14,
         gaps_workspaces  = 20,
         border_size      = 2,
         layout           = "master",
