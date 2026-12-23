@@ -15,7 +15,7 @@ hl.bind(
 -- Force close
 hl.bind(
     CONFIG.keys.mainMod .. " + SHIFT + Q",
-    hl.dsp.exec_raw("killactive")
+    hl.dsp.window.kill()
 )
 
 -- Toggle floating
@@ -39,7 +39,7 @@ hl.bind(
 -- Toggle group (tabbing)
 hl.bind(
     CONFIG.keys.mainMod .. " + T",
-    hl.dsp.exec_raw("togglegroup")
+    hl.dsp.group.toggle()
 )
 
 -- Pin window
