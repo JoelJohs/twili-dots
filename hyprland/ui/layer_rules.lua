@@ -11,14 +11,11 @@ hl.layer_rule({
 -- and full-screen scrim modals (capture, display, overview) to preserve Vega 3 bandwidth.
 local blurred_surfaces = {
     "twili:bar",
-    "twili:launcher",
     "twili:session",
     "twili:notifications",
     "twili:wallpaper-drawer",
-    "twili:dynamic-island",
     "twili:connectivity",
     "twili:glyphpicker",
-    "twili:cheatsheet",
 }
 
 for _, ns in ipairs(blurred_surfaces) do
