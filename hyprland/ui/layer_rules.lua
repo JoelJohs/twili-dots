@@ -16,7 +16,6 @@ local blurred_surfaces = {
     "twili:notifications",
     "twili:wallpaper-drawer",
     "twili:dynamic-island",
-    "twili:audio",
     "twili:connectivity",
     "twili:glyphpicker",
     "twili:cheatsheet",
