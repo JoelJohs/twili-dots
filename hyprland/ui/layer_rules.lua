@@ -19,7 +19,6 @@ local blurred_surfaces = {
     "twili:audio",
     "twili:connectivity",
     "twili:glyphpicker",
-    "twili:settings",
     "twili:cheatsheet",
 }
 

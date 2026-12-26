@@ -47,7 +47,7 @@ hl.bind(
     hl.dsp.exec_cmd("quickshell ipc call quicksettings toggle")
 )
 
--- SUPER + I → Desktop settings window (Quickshell)
+-- SUPER + I → Configuración tab in Dashboard (Quickshell)
 hl.bind(
     CONFIG.keys.mainMod .. " + I",
     hl.dsp.exec_cmd("quickshell ipc call settings toggle")
