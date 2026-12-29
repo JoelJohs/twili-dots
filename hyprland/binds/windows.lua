@@ -57,17 +57,23 @@ hl.bind(
     end
 )
 
--- Cycle group tabs
+-- Window switcher (Quickshell): Alt+Tab steps, releasing Alt focuses
 hl.bind(
     "ALT + TAB",
-    hl.dsp.window.cycle_next(),
+    hl.dsp.global("quickshell:switcherNext"),
     { repeating = true }
 )
 
 hl.bind(
     "SHIFT + ALT + TAB",
-    hl.dsp.window.cycle_next({ next = false }),
+    hl.dsp.global("quickshell:switcherPrev"),
     { repeating = true }
+)
+
+hl.bind(
+    "ALT_L",
+    hl.dsp.global("quickshell:switcherCommit"),
+    { release = true, ignore_mods = true, transparent = true, non_consuming = true }
 )
 
 -- Lock group
