@@ -9,8 +9,8 @@ hl.on("hyprland.start", function()
     -- Bluetooth media keys forwarding
     hl.exec_cmd("mpris-proxy")
 
-    -- Polkit authentication agent
-    hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
+    -- Polkit authentication agent is provided natively by Twili Shell (Quickshell.Services.Polkit).
+    -- polkit-kde-agent stays installed in packages.toml as a fallback.
 
     -- Clipboard history daemon
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
