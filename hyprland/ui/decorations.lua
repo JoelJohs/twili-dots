@@ -7,10 +7,11 @@ hl.config({
         inactive_opacity = CONFIG.decoration.inactive_opacity,
 
         shadow = {
-            enabled      = true,
-            range        = 15,
-            render_power = 2,
-            color        = "rgba(" .. strip_hash(CONFIG.color.scrim or CONFIG.color.background) .. "10)",
+            enabled        = true,
+            range          = 18,
+            render_power   = 3,
+            color          = "rgba(" .. strip_hash(CONFIG.color.scrim or CONFIG.color.background) .. "48)",
+            color_inactive = "rgba(" .. strip_hash(CONFIG.color.scrim or CONFIG.color.background) .. "24)",
         },
 
         blur = {
