@@ -13,6 +13,7 @@ breeze-icons = "latest"
 quickshell = "latest"
 fish = "latest"
 starship = "latest"
+fastfetch = "latest"
 sysstat = "latest"
 cava = "latest"
 wireplumber = "latest"
@@ -138,6 +139,11 @@ component = "kitty"
 [dotfiles.fish_starship]
 source = "fish/conf.d/twili-starship.fish"
 target = "$XDG_CONFIG_HOME/fish/conf.d/twili-starship.fish"
+component = "kitty"
+
+[dotfiles.fish_fastfetch]
+source = "fish/conf.d/twili-fastfetch.fish"
+target = "$XDG_CONFIG_HOME/fish/conf.d/twili-fastfetch.fish"
 component = "kitty"
 
 [dotfiles.hyprlock]
