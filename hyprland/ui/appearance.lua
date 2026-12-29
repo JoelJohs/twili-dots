@@ -10,7 +10,7 @@ hl.config({
         allow_tearing     = true, -- Required for `immediate = true` game window rules
 
         col = {
-            active_border   = "rgba(" .. strip_hash(CONFIG.color.primary) .. "e6) rgba(" .. strip_hash(CONFIG.color.secondary or CONFIG.color.primary) .. "cc) 45deg",
+            active_border   = { colors = { "rgba(" .. strip_hash(CONFIG.color.primary) .. "e6)", "rgba(" .. strip_hash(CONFIG.color.secondary or CONFIG.color.primary) .. "cc)" }, angle = 45 },
             inactive_border = "rgba(" .. strip_hash(CONFIG.color.outlineVariant or CONFIG.color.outline) .. "66)",
         },
     },
