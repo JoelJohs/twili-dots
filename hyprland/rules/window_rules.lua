@@ -1,6 +1,6 @@
 -- Window rules for Twili (consolidated)
 
--- Disable window blur globally by default (Vega 3 GPU budget; re-enabled only on kitty)
+-- Disable window blur globally by default (Vega 3 GPU budget; the shell re-enables it on the apps picked by the user)
 hl.window_rule({ match = { class = ".*" }, no_blur = true })
 
 -- Center floating native windows
@@ -49,10 +49,8 @@ hl.window_rule({
     opaque = true,
 })
 
--- Liquid Crystal: Terminal calibrated translucency
-hl.window_rule({ match = { class = "^(kitty)$" }, opacity = "0.88 0.80", no_blur = false })
--- Liquid Crystal: Zen Browser per-surface alpha (opacity stays 1.0 so videos/media remain solid)
-hl.window_rule({ match = { class = "^(zen|zen-alpha|zen-beta)$" }, no_blur = false })
+-- App transparency: the shell sets the "twili-glass" rule at runtime (Theme.applyAppLiquid),
+-- for the apps picked in Configuration > Appearance.
 
 -- XWayland popups (ghost windows "win0", "win1")
 hl.window_rule({ match = { xwayland = true, title = "win[0-9]+" }, tag = "+xwl_popup" })

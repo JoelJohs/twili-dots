@@ -23,6 +23,7 @@ for _, ns in ipairs(blurred_surfaces) do
         match = { namespace = ns },
         blur = true,
         ignore_alpha = 0.35,
+        xray = true, -- show the wallpaper, not the (usually dark) windows below; also reuses the cached blur
     })
 end
 
